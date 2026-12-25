@@ -10,6 +10,7 @@
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src https://fonts.gstatic.com data:;
   img-src 'self' data: https:;
+  media-src 'self';
   connect-src 'self' https://esm.sh https://vffqnydxofvunwausakv.supabase.co https://telegram.org;
   frame-src https://oauth.telegram.org https://telegram.org;
   form-action 'none';
@@ -54,31 +55,30 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--vio);outline-of
 .topcart b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;background:var(--vio);color:#12082b;border-radius:99px;font-size:11px;font-weight:800;display:grid;place-items:center}
 
 /* баннер */
-.bn{width:calc(100% - 24px);max-width:536px;height:clamp(380px,108vw,470px);border-radius:30px;overflow:hidden;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#17171b;cursor:pointer}
-.bn-bg,.bn-s{position:absolute;inset:0}
-.bn-word{position:absolute;left:0;right:0;top:5%;display:flex;justify-content:center;overflow:hidden;font-family:var(--disp);font-weight:900;line-height:.86;text-transform:uppercase;color:#fff;padding-top:.06em}
-.bn-word i{font-style:normal;display:block;will-change:transform}
-.bn-pw{position:absolute;left:0;right:0;top:19%;height:61%}
-.bn-pw>div{display:grid;place-items:center;grid-template:100%/100%;width:100%;height:100%;will-change:transform}
-.bn-prod{display:block;height:100%;max-width:78vw;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(0,0,0,.42));animation:bob 5s ease-in-out infinite alternate}
-.bn-cat{width:200px;height:200px;border-radius:50%;overflow:hidden;background:#fff;border:7px solid #1b0f00;animation:bob 5s ease-in-out infinite alternate}
-.bn-f{position:absolute;will-change:transform}
+.bn{width:calc(100% - 24px);max-width:536px;aspect-ratio:16/9;border-radius:24px;overflow:hidden;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#17171b;cursor:pointer}
+.bn::after{content:"";position:absolute;z-index:4;inset:auto 0 0;height:44px;background:linear-gradient(transparent,rgba(0,0,0,.4));pointer-events:none}
+.bn-s{position:absolute;inset:0}
+.bn-s video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bn-word{position:absolute;left:18px;top:9%;width:52%;display:flex;overflow:hidden;font-family:var(--disp);font-weight:900;line-height:.86;text-transform:uppercase;color:#fff;padding-top:.06em}
+.bn-word i{font-style:normal;display:block}
+.bn-cat{position:absolute;right:9%;top:8%;width:27%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;border:5px solid #1b0f00;animation:bob 5s ease-in-out infinite alternate}
+.bn-f{position:absolute}
 .bn-f img{display:block;width:100%;animation:drift 6s ease-in-out infinite alternate;animation-delay:var(--d)}
 @keyframes bob{from{transform:translateY(5px) rotate(-1.6deg)}to{transform:translateY(-7px) rotate(1.8deg)}}
 @keyframes drift{from{transform:translateY(-7px) rotate(-9deg)}to{transform:translateY(9px) rotate(11deg)}}
-.bn-shade{position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
-.bn-foot{position:absolute;left:20px;right:20px;bottom:36px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
-.bn-foot b{display:block;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.4px;text-wrap:balance}
-.bn-foot span{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.86)}
-.bn-go{flex-shrink:0;border:none;background:#fff;color:#111;font-weight:700;font-size:14px;padding:12px 18px;border-radius:99px;transition:transform .16s var(--out)}
+.bn-foot{position:absolute;z-index:5;left:18px;right:18px;bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#1b0f00}
+.bn-foot b{display:block;font-size:17px;line-height:1.15;font-weight:800;letter-spacing:-.3px;text-wrap:balance}
+.bn-foot span{display:block;margin-top:3px;font-size:13px;line-height:1.3}
+.bn-go{flex-shrink:0;border:none;background:#fff;color:#111;font-weight:700;font-size:14px;padding:11px 17px;border-radius:99px;transition:transform .16s var(--out)}
 .bn-go:active{transform:scale(.95)}
 .bn-dots{position:absolute;z-index:5;left:14px;right:14px;bottom:4px;display:flex}
 .bn-dots button{flex:1;height:26px;border:none;background:none;padding:0 3px;display:grid;align-items:center}
-.bn-dots i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.bn-dots i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.4);overflow:hidden}
 .bn-dots i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
 .bn-dots .was i::after{transform:none}
 .bn-dots .on i::after{animation:fill var(--dur) linear forwards}
 .bn.hold .bn-dots .on i::after{animation-play-state:paused}
+.bn-dots .reel.on i::after{animation:none;transform:scaleX(var(--p,0));transition:transform .26s linear}
 @keyframes fill{to{transform:none}}
 
 /* город и поиск */
@@ -243,7 +243,7 @@ body .kv-gate-row button,body .kv-gate-cities button{border-radius:16px;padding:
 #intro.off .in-mark,#intro.off .in-word{transition:transform .5s cubic-bezier(.7,0,.8,.3),opacity .3s;transform:scale(1.5);opacity:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
-  .bn-prod,.bn-cat,.bn-f img{animation:none!important}
+  .bn-cat,.bn-f img{animation:none!important}
 }
 </style>
 </head>
@@ -313,34 +313,27 @@ setTimeout(() => intro.end(), calm ? 0 : 2000);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const TXT = {
-    ru: { title: 'Каталог', all: 'Все', have: 'В наличии', of: 'из', none: 'Нет в наличии', from: 'от', look: 'Смотреть', grid: 'Показать все товары', rows: 'Показать категории' },
-    uk: { title: 'Каталог', all: 'Усі', have: 'В наявності', of: 'з', none: 'Немає в наявності', from: 'від', look: 'Дивитися', grid: 'Показати всі товари', rows: 'Показати категорії' },
-    pl: { title: 'Katalog', all: 'Wszystko', have: 'Dostępne', of: 'z', none: 'Brak w magazynie', from: 'od', look: 'Zobacz', grid: 'Pokaż wszystkie produkty', rows: 'Pokaż kategorie' }
+    ru: { title: 'Каталог', all: 'Все', have: 'В наличии', of: 'из', none: 'Нет в наличии', from: 'от', grid: 'Показать все товары', rows: 'Показать категории' },
+    uk: { title: 'Каталог', all: 'Усі', have: 'В наявності', of: 'з', none: 'Немає в наявності', from: 'від', grid: 'Показати всі товари', rows: 'Показати категорії' },
+    pl: { title: 'Katalog', all: 'Wszystko', have: 'Dostępne', of: 'z', none: 'Brak w magazynie', from: 'od', grid: 'Pokaż wszystkie produkty', rows: 'Pokaż kategorie' }
   };
   const tx = k => (TXT[KV.lang] || TXT.ru)[k];
 
-  // Оформление категорий. word: крупное слово на слайде, fr: предметы вокруг товара,
-  // [картинка, слева %, сверху %, ширина px]. Категория, которой тут нет (завели в панели),
-  // покажется в каталоге с фото первого товара, а в баннер не попадёт.
+  // Картинка и цвет категории в каталоге. Категория, которой тут нет (завели в панели),
+  // покажется с фото первого товара.
   const LOOK = {
-    liquids: { c: '#8b3fd1', bg: 'radial-gradient(circle at 50% 38%,#b45cf0,#6a21b0 62%,#3f0f78)',
-      word: { ru: 'Жижа', uk: 'Рідини', pl: 'Liquidy' },
-      fr: [['dragon', -6, 36, 104], ['blackberry', 73, 25, 92], ['strawberry', 70, 52, 104], ['blueberry', 13, 62, 58], ['mint', 8, 23, 56]] },
-    disposables: { c: '#d8368f', bg: 'radial-gradient(circle at 50% 38%,#ff6bb0,#d42a83 60%,#7e0f50)',
-      word: { ru: 'Одноразки', uk: 'Одноразки', pl: 'Jednorazówki' },
-      fr: [['raspberry', -7, 26, 100], ['blackberry', 79, 60, 84], ['blueberry', 85, 26, 54], ['mint', 4, 66, 54]] },
-    pods: { c: '#2f6df0', bg: 'radial-gradient(circle at 50% 38%,#5fa4ff,#2560df 60%,#102f85)',
-      word: { ru: 'Поды', uk: 'Поди', pl: 'Pody' },
-      fr: [['gum', -6, 56, 92], ['gum', 82, 24, 74]] },
-    cartridges: { c: '#f07c12', bg: 'radial-gradient(circle at 50% 38%,#ffb443,#f07b0c 60%,#a34300)',
-      word: { ru: 'Картриджи', uk: 'Картриджі', pl: 'Kartridże' },
-      fr: [['watermelon', -8, 58, 112], ['slice', 78, 26, 92]] },
-    snus: { c: '#0f9c86', bg: 'radial-gradient(circle at 50% 38%,#35d3b4,#0b917c 60%,#04493f)',
-      word: { ru: 'Снюс', uk: 'Снюс', pl: 'Snus' },
-      fr: [['gum', -7, 28, 104], ['leaf', 72, 23, 108], ['gum', 78, 60, 86], ['leaf', 0, 61, 82]] }
+    liquids: { c: '#8b3fd1' },
+    disposables: { c: '#d8368f' },
+    pods: { c: '#2f6df0' },
+    cartridges: { c: '#f07c12' },
+    snus: { c: '#0f9c86' }
   };
-  const PROMO = { bg: 'radial-gradient(circle at 50% 38%,#ffc65c,#ff9f0a 55%,#c25e00)', word: { ru: 'Скоро', uk: 'Скоро', pl: 'Wkrótce' },
-    fr: [['strawberry', -5, 30, 92], ['raspberry', 78, 28, 88], ['blueberry', 82, 60, 60], ['mint', 5, 62, 64]] };
+  // Что показывает ролик и с какой секунды: по нажатию открываем именно эту категорию.
+  // Сменится ролик, менять и секунды.
+  const REEL = [[0, 'liquids'], [5.1, 'disposables'], [9.2, 'snus'], [15, 'cartridges'], [18.6, 'pods'], [23, 'liquids']];
+  const SOON = { word: { ru: 'Скоро', uk: 'Скоро', pl: 'Wkrótce' },
+    // [картинка, слева %, сверху %, ширина %]
+    fr: [['strawberry', 57, 2, 13], ['raspberry', 88, 34, 14], ['blueberry', 59, 44, 7], ['mint', 88, 3, 8]] };
 
   const state = { open: null, grid: false, cat: 'all', q: '' };
   const live = c => c.items.filter(i => KV.status(i) !== 'out').length;
@@ -349,90 +342,91 @@ setTimeout(() => intro.end(), calm ? 0 : 2000);
     ? tx('from') + ' ' + String(i.tiers[i.tiers.length - 1].p).replace('.', ',') + ' zł' : KV.price(i);
 
   /* ---------- баннер ---------- */
+  // Два слайда: ролик и «Скоро». Ролик листается дальше, когда доиграл, второй по таймеру.
   const bn = $('bn'), DUR = 4600;
-  let slides = [], at = -1, timer = 0, left = DUR, since = 0, held = true, seen = true, busy = false, bnKey = '';
+  let slides = [], at = -1, timer = 0, left = DUR, since = 0, held = true, seen = true, busy = false, stuck = false, bnKey = '';
   bn.style.setProperty('--dur', DUR + 'ms');
 
+  // Элемент один на всё время: при смене языка ролик продолжает с того же места.
+  const reel = document.createElement('div');
+  reel.className = 'bn-s';
+  reel.innerHTML = '<video muted playsinline preload="' + (calm ? 'none' : 'auto') + '" poster="' + ART + 'reel.webp" src="' + ART + 'reel.mp4" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>';
+  const vid = reel.firstChild;
+  vid.muted = true;
+  vid.onended = () => step(1);
+  vid.ontimeupdate = () => {
+    const d = bn.querySelector('.bn-dots .reel');
+    if (d) d.style.setProperty('--p', vid.currentTime / (vid.duration || 24));
+  };
+  vid.onerror = () => { stuck = true; arm(); };
+  const onReel = () => at >= 0 && slides[at].reel;
+
   function buildSlides() {
-    // пересобираем, только если поменялись язык, город или остатки
-    const cats = KV.db.categories.filter(c => LOOK[c.id] && c.items.length);
-    const key = KV.lang + '|' + cats.map(c => c.id + KV.catName(c) + stockLine(c)).join();
+    const key = KV.lang + '|' + KV.cityLogo();
     if (key === bnKey) return;
     bnKey = key;
-    slides = cats.map(c => ({ id: c.id, look: LOOK[c.id], img: c.id, title: KV.catName(c), text: stockLine(c), btn: tx('look') }));
-    slides.push({ id: null, look: PROMO, title: KV.ui('bnTitle'), text: KV.ui('bnText'), btn: KV.ui('bnBtn') });
-    bn.innerHTML = '<div class="bn-dots">' + slides.map((s, i) => '<button data-to="' + i + '" aria-label="' + esc(s.title) + '"><i></i></button>').join('') + '</div>';
-    const keep = at < 0 ? 0 : Math.min(at, slides.length - 1);
+    slides = [{ reel: true, title: tx('title') }, { title: KV.ui('bnTitle') }];
+    bn.innerHTML = '<div class="bn-dots">' + slides.map((s, i) => '<button data-to="' + i + '"' + (s.reel ? ' class="reel"' : '') + ' aria-label="' + esc(s.title) + '"><i></i></button>').join('') + '</div>';
+    const keep = Math.max(at, 0);
     at = -1; busy = false;
     if (intro.done) show(keep, 1);
   }
-  function slideEl(s) {
+  function soonEl() {
     const el = document.createElement('div');
     el.className = 'bn-s';
-    const w = s.look.word[KV.lang] || s.look.word.ru;
-    el.innerHTML = '<div class="bn-bg" style="background:' + s.look.bg + '"></div>' +
-      '<div class="bn-word" aria-hidden="true">' + [...w].map(c => '<i>' + esc(c) + '</i>').join('') + '</div>' +
-      s.look.fr.slice(0, 2).map(fruit).join('') +
-      '<div class="bn-pw"><div>' +
-      (s.img ? '<img class="bn-prod" src="' + ART + s.img + '.webp" alt="" draggable="false">'
-             : '<div class="bn-cat"><img src="' + esc(KV.cityLogo()) + '" alt="" draggable="false"></div>') + '</div></div>' +
-      s.look.fr.slice(2).map(fruit).join('') +
-      '<div class="bn-shade"></div><div class="bn-foot"><div><b>' + esc(s.title) + '</b><span>' + esc(s.text) + '</span></div>' +
-      '<button class="bn-go">' + esc(s.btn) + '</button></div>';
+    el.style.background = 'radial-gradient(circle at 76% 34%,#ffc65c,#ff9f0a 62%,#ef8a00)';
+    el.innerHTML = '<div class="bn-word" aria-hidden="true">' + [...(SOON.word[KV.lang] || SOON.word.ru)].map(c => '<i>' + esc(c) + '</i>').join('') + '</div>' +
+      '<div class="bn-cat"><img src="' + esc(KV.cityLogo()) + '" alt="" draggable="false"></div>' +
+      SOON.fr.map((f, i) => '<div class="bn-f" style="left:' + f[1] + '%;top:' + f[2] + '%;width:' + f[3] + '%"><img src="' + ART + 'f-' + f[0] +
+        '.webp" alt="" draggable="false" style="--d:-' + i * 1.7 + 's"></div>').join('') +
+      '<div class="bn-foot"><div><b>' + esc(KV.ui('bnTitle')) + '</b><span>' + esc(KV.ui('bnText')) + '</span></div>' +
+      '<button class="bn-go">' + esc(KV.ui('bnBtn')) + '</button></div>';
     return el;
   }
-  function fruit(f, i) {
-    return '<div class="bn-f" style="left:' + f[1] + '%;top:' + f[2] + '%;width:' + f[3] + 'px"><img src="' + ART + 'f-' + f[0] +
-      '.webp" alt="" draggable="false" style="--d:-' + (i * 1.7 + f[1] % 3) + 's"></div>';
-  }
-  // слово растягиваем на ширину баннера, но не выше трети
-  function fitWord(el) {
-    const w = el.querySelector('.bn-word');
+  // слово растягиваем на свою колонку, но не выше трети баннера
+  function fitWord() {
+    const w = bn.querySelector('.bn-word');
+    if (!w) return;
     w.style.fontSize = '100px';
     const sum = [...w.children].reduce((a, i) => a + i.getBoundingClientRect().width, 0) || 1;
-    w.style.fontSize = Math.min((bn.clientWidth - 24) / sum * 100, bn.clientHeight * .47) + 'px';
+    w.style.fontSize = Math.min(w.clientWidth / sum * 100, bn.clientHeight * .47) + 'px';
   }
   function show(n, dir) {
     if (busy || n === at || !slides[n]) return;
-    const old = bn.querySelector('.bn-s'), el = slideEl(slides[n]);
+    const old = bn.querySelector('.bn-s'), el = slides[n].reel ? reel : soonEl();
     at = n;
     bn.insertBefore(el, bn.querySelector('.bn-dots'));
-    fitWord(el);
-    bn.querySelectorAll('.bn-dots button').forEach((b, i) => { b.className = i < n ? 'was' : ''; if (i === n) { void b.offsetWidth; b.className = 'on'; } });
-    left = DUR; arm();
-    const next = slides[(n + 1) % slides.length];
-    if (next.img) new Image().src = ART + next.img + '.webp';
-    if (calm || !el.animate) { if (old) old.remove(); return; }
+    fitWord();
+    bn.querySelectorAll('.bn-dots button').forEach((b, i) => {
+      b.classList.toggle('was', i < n); b.classList.remove('on');
+      if (i === n) { void b.offsetWidth; b.classList.add('on'); }
+    });
+    left = DUR; stuck = !!vid.error; arm();
+    if (calm || !el.animate || !old) { if (old) old.remove(); return; }
 
     busy = true;
-    const out = 'cubic-bezier(.16,1,.3,1)', io = 'cubic-bezier(.7,0,.2,1)';
-    const go = (e, kf, o) => e.animate(kf, Object.assign({ duration: 950, easing: out, fill: 'backwards' }, o));
-    go(el.querySelector('.bn-bg'), [{ clipPath: 'circle(0% at ' + (dir > 0 ? 100 : 0) + '% 45%)' }, { clipPath: 'circle(150% at ' + (dir > 0 ? 100 : 0) + '% 45%)' }], { duration: 900, easing: io });
-    el.querySelectorAll('.bn-word i').forEach((e, i) => go(e, [{ transform: 'translateY(108%)' }, { transform: 'none' }], { delay: 230 + i * 34 }));
-    go(el.querySelector('.bn-pw>div'), [{ transform: 'translateX(' + dir * 105 + '%) rotate(' + dir * 26 + 'deg) scale(.7)' }, { transform: 'none' }], { delay: 130, duration: 1100 });
-    el.querySelectorAll('.bn-f').forEach((e, i) => go(e, [{ transform: 'translate(' + dir * (190 + i * 70) + 'px,' + (i % 2 ? 90 : -70) + 'px) rotate(' + dir * 130 + 'deg) scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 240 + i * 55, duration: 1150 }));
-    go(el.querySelector('.bn-shade'), [{ opacity: 0 }, { opacity: 1 }], { delay: 200 });
-    go(el.querySelector('.bn-foot'), [{ transform: 'translateY(22px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 430, duration: 700 });
-    if (old) {
-      const leave = { duration: 560, easing: 'cubic-bezier(.6,0,.85,.35)', fill: 'forwards' };
-      // уходящий товар остаётся над новым фоном, пока не вылетит за край
-      const ghost = old.cloneNode(true);
-      ghost.querySelectorAll('.bn-bg,.bn-shade,.bn-word,.bn-foot').forEach(e => e.remove());
-      ghost.style.zIndex = 3; ghost.style.pointerEvents = 'none';
-      old.querySelectorAll('.bn-pw,.bn-f,.bn-foot').forEach(e => { e.style.visibility = 'hidden'; });
-      bn.insertBefore(ghost, bn.querySelector('.bn-dots'));
-      ghost.querySelector('.bn-pw>div').animate([{ transform: 'none' }, { transform: 'translateX(' + -dir * 105 + '%) rotate(' + -dir * 24 + 'deg) scale(.75)' }], leave);
-      ghost.querySelectorAll('.bn-f').forEach((e, i) => e.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + -dir * (230 + i * 60) + 'px,' + (i % 2 ? -60 : 50) + 'px) rotate(' + -dir * 110 + 'deg)', opacity: 0 }], leave));
-      old.querySelectorAll('.bn-word i').forEach((e, i) => e.animate([{ transform: 'none' }, { transform: 'translateY(-108%)' }], Object.assign({}, leave, { duration: 420, delay: i * 18 })));
-      setTimeout(() => ghost.remove(), 580);
-    }
-    setTimeout(() => { if (old) old.remove(); busy = false; }, 960);
+    const move = { duration: 620, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' };
+    const a = el.animate([{ transform: 'translateX(' + dir * 100 + '%)' }, { transform: 'none' }], move);
+    const b = old.animate([{ transform: 'none' }, { transform: 'translateX(' + -dir * 100 + '%)' }], move);
+    el.querySelectorAll('.bn-word i').forEach((e, i) => e.animate([{ transform: 'translateY(108%)' }, { transform: 'none' }],
+      { duration: 800, delay: 260 + i * 34, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    // анимации снимаем: ролик вернётся тем же элементом и не должен остаться сдвинутым
+    setTimeout(() => { old.remove(); a.cancel(); b.cancel(); busy = false; }, 640);
   }
   const step = d => show((at + d + slides.length) % slides.length, d);
   function arm() {
     clearTimeout(timer);
-    bn.classList.toggle('hold', held || !seen);
-    if (held || !seen || calm || at < 0) return;
+    const run = !held && seen && !calm && at >= 0;
+    bn.classList.toggle('hold', !run);
+    if (!run || !onReel()) vid.pause();
+    if (!run) return;
+    if (onReel() && !stuck) {
+      // В режиме экономии энергии айфон не даёт запускать видео: тогда висит первый кадр,
+      // а дальше листаем по таймеру.
+      const p = vid.play();
+      if (p) p.catch(e => { if (e.name !== 'AbortError' && onReel()) { stuck = true; arm(); } });
+      return;
+    }
     since = Date.now();
     timer = setTimeout(() => step(1), left);
   }
@@ -451,7 +445,7 @@ setTimeout(() => intro.end(), calm ? 0 : 2000);
     if (!now && !held) left = Math.max(600, left - (Date.now() - since));
     seen = now; arm();
   }, { threshold: .25 }).observe(bn);
-  addEventListener('resize', () => { bn.querySelectorAll('.bn-s').forEach(fitWord); });
+  addEventListener('resize', fitWord);
 
   let px = null, py = 0, swiped = false;
   bn.addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; swiped = false; });
@@ -465,13 +459,14 @@ setTimeout(() => intro.end(), calm ? 0 : 2000);
     if (swiped) { swiped = false; return; }
     const d = e.target.closest('[data-to]');
     if (d) { const n = +d.dataset.to; show(n, n > at ? 1 : -1); return; }
-    const s = slides[at]; if (!s) return;
-    KV.track('banner', { id: s.id || 'promo' });
-    if (!s.id) { KV.openChannel(); return; }
+    if (at < 0) return;
+    const id = onReel() ? REEL.filter(r => r[0] <= vid.currentTime).pop()[1] : null;
+    KV.track('banner', { id: id || 'promo' });
+    if (!id) { KV.openChannel(); return; }
     clearSearch(); state.grid = false; state.open = null; draw();
-    toggle(s.id);
-    const row = document.querySelector('.cat[data-c="' + s.id + '"]');
-    if (row) scrollTo({ top: row.getBoundingClientRect().top + scrollY - 80, behavior: calm ? 'auto' : 'smooth' });
+    const row = document.querySelector('.cat[data-c="' + id + '"]');
+    if (row) toggle(id);
+    scrollTo({ top: (row || $('app')).getBoundingClientRect().top + scrollY - 80, behavior: calm ? 'auto' : 'smooth' });
   };
 
   /* ---------- каталог ---------- */
@@ -592,7 +587,7 @@ setTimeout(() => intro.end(), calm ? 0 : 2000);
     fail() { bn.hidden = true; $('app').innerHTML = '<p class="empty">' + esc(KV.t('empty')) + '</p>'; }
   });
   // слово меряем по настоящему шрифту, а он может приехать позже первого слайда
-  if (document.fonts) document.fonts.load('900 100px "Sofia Sans Extra Condensed"', 'ЖAЇ').then(() => { const s = bn.querySelector('.bn-s'); if (s) fitWord(s); });
+  if (document.fonts) document.fonts.load('900 100px "Sofia Sans Extra Condensed"', 'ЖAЇ').then(fitWord);
 })();
 </script>
 <script>
