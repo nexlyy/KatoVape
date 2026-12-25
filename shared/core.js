@@ -32,7 +32,7 @@ window.KV = (function () {
       empty: 'Ничего не нашлось', updated: 'наличие на',
       inStockN: 'позиций в наличии', qtyNone: 'закончился', pcs: 'шт',
       maxQty: 'Больше нет на складе',
-      flavOnly: 'только в наличии', flavAll: 'показать все', flavFind: 'Найти вкус', flavNone: 'Вкусов не нашлось',
+      flavOnly: 'только в наличии', flavAll: 'показать все', famAll: 'Все', famBerry: 'Ягоды', famFruit: 'Фрукты', famIce: 'Мята и лёд', famSweet: 'Сладкие', flavFind: 'Найти вкус', flavNone: 'Вкусов не нашлось',
       ml: 'мл', vol: 'объём', saltnic: 'солевой никотин',
       puffs: 'затяжек', recharge: 'перезаряжаемая', mesh: 'mesh-испаритель'
     },
@@ -61,7 +61,7 @@ window.KV = (function () {
       empty: 'Нічого не знайшлось', updated: 'наявність на',
       inStockN: 'позицій в наявності', qtyNone: 'закінчився', pcs: 'шт',
       maxQty: 'Більше немає на складі',
-      flavOnly: 'лише в наявності', flavAll: 'показати всі', flavFind: 'Знайти смак', flavNone: 'Смаків не знайшлося',
+      flavOnly: 'лише в наявності', flavAll: 'показати всі', famAll: 'Усі', famBerry: 'Ягоди', famFruit: 'Фрукти', famIce: 'М’ята й лід', famSweet: 'Солодкі', flavFind: 'Знайти смак', flavNone: 'Смаків не знайшлося',
       ml: 'мл', vol: 'об’єм', saltnic: 'сольовий нікотин',
       puffs: 'затяжок', recharge: 'перезаряджувана', mesh: 'mesh-випарник'
     },
@@ -90,7 +90,7 @@ window.KV = (function () {
       empty: 'Nic nie znaleziono', updated: 'stan na',
       inStockN: 'pozycji dostępnych', qtyNone: 'wyprzedany', pcs: 'szt',
       maxQty: 'Nie ma więcej na stanie',
-      flavOnly: 'tylko dostępne', flavAll: 'pokaż wszystkie', flavFind: 'Znajdź smak', flavNone: 'Nie znaleziono smaków',
+      flavOnly: 'tylko dostępne', flavAll: 'pokaż wszystkie', famAll: 'Wszystkie', famBerry: 'Jagody', famFruit: 'Owoce', famIce: 'Mięta i lód', famSweet: 'Słodkie', flavFind: 'Znajdź smak', flavNone: 'Nie znaleziono smaków',
       ml: 'ml', vol: 'pojemność', saltnic: 'sól nikotynowa',
       puffs: 'buchów', recharge: 'z ładowaniem', mesh: 'grzałka mesh'
     }
@@ -2139,6 +2139,7 @@ window.KV = (function () {
       if (e.target.classList.contains('kvm-ffind')) {
         modal.flQuery = e.target.value;
         drawFlavorList();
+        flavorsToTop();
         return;
       }
       onCommentInput(e);
@@ -2172,9 +2173,12 @@ window.KV = (function () {
     const body = document.querySelector('#kvm .kvm-body'); if (!body || !modal) return;
     const prev = body.querySelector('.kvm-flavs');
     const sc = prev ? prev.scrollTop : 0;
+    const fams = body.querySelector('.kvm-fams'), fx = fams ? fams.scrollLeft : 0;
     body.innerHTML = modalHTML(find(modal.id));
     const list = body.querySelector('.kvm-flavs');
     if (list) list.scrollTop = sc;
+    const famsNow = body.querySelector('.kvm-fams');
+    if (famsNow) famsNow.scrollLeft = fx;
   }
   function modalHTML(item) {
     if (!item) return '';
@@ -2220,6 +2224,7 @@ window.KV = (function () {
                 ? '<input class="kvm-ffind" type="search" placeholder="' + esc(t('flavFind')) +
                   '" value="' + esc(modal.flQuery || '') + '">'
                 : '') +
+              familyChips(item) +
             '</div>'
           : '') +
         '<div class="kvm-flavs">' + flavorRowsHTML(item) + '</div>' +
@@ -2376,6 +2381,32 @@ window.KV = (function () {
       flCount(i) === 0 && Math.max((f.qty || 0) - flInCart(item, i), 0) <= 0).length;
   }
 
+  // Семейства вкусов для быстрых фильтров. Вкус может попасть в несколько: «Strawberry Ice»
+  // ищут и среди ягод, и среди холодных. Смотрим и на имя в базе, и на перевод.
+  const FAMILIES = [
+    ['famBerry', /berr|cherr|grape|currant|pomegran|ягод|черник|голубик|малин|клубник|ежевик|вишн|черешн|виноград|смородин|гранат|чорниц|лохин|полуниц|ожин|jagod|malin|truskaw|wiśni|winogron|porzeczk|borówk|jeżyn/],
+    ['famFruit', /apple|peach|mango|orange|melon|lemon|lime|kiwi|pear|banan|tropic|passion|guava|citrus|lych|яблок|яблук|персик|манго|апельсин|арбуз|кавун|дын|дин|лимон|лайм|киви|ківі|груш|ананас|банан|тропи|маракуй|гуав|цитрус|личи|лічі|jabłk|brzoskwin|pomarań|arbuz|cytryn|limonk|gruszk|ananas/],
+    ['famIce', /mint|menthol|\bice|cool|fresh|frost|мят|м[’']ят|ментол|лед|лёд|лід|льод|холод|mięt|mentol|lód|lodow|chłod/],
+    ['famSweet', /cola|candy|gum|cream|cake|vanil|caramel|coffee|choco|cookie|donut|marshm|кола|конфет|цукер|жвач|жуйк|сливк|верш|ванил|ваніл|карамел|кофе|кава|шоколад|печен|cukier|krem|wanil|kaw[aoy]|czekol/]
+  ];
+  const inFamily = (f, id) => {
+    const fam = FAMILIES.find(x => x[0] === id);
+    return !fam || fam[1].test((String(f.name || '') + ' ' + flavorName(f)).toLowerCase());
+  };
+  // Кнопки показываем только у длинных списков и только те семейства, которые что-то отсекают
+  function familyChips(item) {
+    if (item.flavors.length <= 8) return '';
+    const shown = item.flavors.filter((f, i) => !flavOnlyStock || Math.max((f.qty || 0) - flInCart(item, i), 0) > 0);
+    const list = FAMILIES.map(x => x[0]).filter(id => {
+      const n = shown.filter(f => inFamily(f, id)).length;
+      return id === modal.flFam || (n > 0 && n < shown.length);
+    });
+    if (!list.length) return '';
+    return '<div class="kvm-fams">' + [''].concat(list).map(id =>
+      '<button class="kvm-fam' + ((modal.flFam || '') === id ? ' on' : '') + '" type="button" data-fl-fam="' + id + '">' +
+      t(id || 'famAll') + '</button>').join('') + '</div>';
+  }
+
   function flavorRowsHTML(item) {
     const q = (modal.flQuery || '').trim().toLowerCase();
     const rows = item.flavors.map((f, i) => ({ f, i })).filter(({ f, i }) => {
@@ -2383,9 +2414,12 @@ window.KV = (function () {
       // только его отложили в корзину и остаток дошёл до нуля.
       if (flCount(i) > 0) return true;
       if (flavOnlyStock && Math.max((f.qty || 0) - flInCart(item, i), 0) <= 0) return false;
+      if (modal.flFam && !inFamily(f, modal.flFam)) return false;
       if (!q) return true;
       return flavorName(f).toLowerCase().includes(q) || String(f.name || '').toLowerCase().includes(q);
     });
+    // длинный перечень по алфавиту: глазами в нём ищут по первой букве
+    if (item.flavors.length > 8) rows.sort((a, b) => flavorName(a.f).localeCompare(flavorName(b.f), lang));
     if (!rows.length) return '<p class="kvm-fnone">' + t('flavNone') + '</p>';
     return rows.map(({ f, i }) => {
       const room = Math.max((f.qty || 0) - flInCart(item, i), 0);
@@ -2409,6 +2443,14 @@ window.KV = (function () {
       '</div>';
     }).join('');
   }
+  // После фильтра список становится короче, и человек оказывался ниже него, у отзывов.
+  // Возвращаем начало списка на экран, если оно уже уехало вверх.
+  function flavorsToTop() {
+    const box = document.querySelector('#kvm .kvm-box'), pick = box && box.querySelector('.kvm-fpick');
+    if (!pick) return;
+    const up = pick.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    if (up < 0) box.scrollTop += up;
+  }
   // Перерисовка одного списка, без всей карточки: так поиск не теряет фокус в поле.
   function drawFlavorList() {
     const box = document.querySelector('#kvm .kvm-flavs');
@@ -2422,8 +2464,10 @@ window.KV = (function () {
     if (e.target === d || e.target.closest('.kvm-x')) { closeProduct(); return; }
     const ftog = e.target.closest('[data-fl-toggle]');
     if (ftog) { e.stopPropagation(); modal.flOpen = !modal.flOpen; renderModal(); return; }
+    const fam = e.target.closest('[data-fl-fam]');
+    if (fam) { e.stopPropagation(); modal.flFam = fam.dataset.flFam; renderModal(); flavorsToTop(); return; }
     const fonly = e.target.closest('[data-fl-only]');
-    if (fonly) { e.stopPropagation(); setFlavOnly(!flavOnlyStock); renderModal(); return; }
+    if (fonly) { e.stopPropagation(); setFlavOnly(!flavOnlyStock); renderModal(); flavorsToTop(); return; }
     const revPick = e.target.closest('[data-rev-fl]');
     if (revPick) { modal.revFl = revPick.dataset.revFl; modal.rate = 0; modal.text = ''; renderModal(); return; }
     // Счётчики вкусов. Плюс не пускает за остаток с учётом того, что уже лежит в корзине.
@@ -3159,14 +3203,19 @@ body.kv-noscroll{overflow:hidden}
 .kvm-fpick.open .kvm-flavs{display:flex}
 .kvm-fnone{padding:14px 6px;text-align:center;font-size:12.5px;color:var(--kv-muted)}
 /* фильтр и поиск появляются, только когда вкусов много */
-.kvm-ftools{display:flex;gap:7px;margin-top:8px}
+.kvm-ftools{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.kvm-fams{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none}
+.kvm-fams::-webkit-scrollbar{display:none}
+.kvm-fam{flex-shrink:0;background:none;border:1px solid var(--kv-line);color:var(--kv-muted);border-radius:99px;
+  padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.kvm-fam.on{border-color:var(--kv-accent);color:var(--kv-accent-2,var(--kv-accent))}
 .kvm-fonly{flex-shrink:0;background:var(--kv-surface);border:1px solid var(--kv-line);color:var(--kv-muted);
   border-radius:99px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 .kvm-fonly.on{background:var(--kv-accent);border-color:var(--kv-accent);color:var(--kv-accent-ink)}
 .kvm-ffind{flex:1;min-width:0;background:var(--kv-field);border:1px solid var(--kv-line);color:var(--kv-text);
   border-radius:99px;padding:8px 14px;font-family:inherit;font-size:12.5px;outline:none}
 .kvm-ffind:focus{border-color:var(--kv-accent)}
-.kvm-flav{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--kv-surface);border:1px solid var(--kv-line);border-radius:10px;padding:8px 10px;cursor:pointer;font-family:inherit;color:var(--kv-text)}
+.kvm-flav{position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--kv-surface);border:1px solid var(--kv-line);border-radius:10px;padding:8px 10px;cursor:pointer;font-family:inherit;color:var(--kv-text)}
 /* цвет вкуса мягко растекается от обоих краёв, поэтому строка читается как «вкусовая» */
 .kvm-flav::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;
   background:linear-gradient(90deg,var(--fl,transparent),transparent 34%,transparent 66%,var(--fl2,transparent))}
@@ -3178,7 +3227,7 @@ body.kv-noscroll{overflow:hidden}
 .kvm-flav.off::before{opacity:.06}
 .kvm-flav.off .kvm-flav-bar{filter:grayscale(1)}
 .kvm-flav-bar{width:5px;height:22px;border-radius:99px;flex-shrink:0;box-shadow:0 0 10px -2px var(--fl,transparent)}
-.kvm-flav-n{flex:1;font-weight:700;font-size:13.5px}
+.kvm-flav-n{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:13.5px}
 .kvm-flav-q{font-size:10.5px;color:var(--kv-muted);font-weight:700;background:var(--kv-field);border-radius:99px;padding:4px 10px;white-space:nowrap;flex-shrink:0}
 .kvm-actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
 .kvm-add-cta{width:100%;background:var(--kv-accent);color:var(--kv-accent-ink);border:none;border-radius:12px;padding:14px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
@@ -3224,6 +3273,8 @@ body.kv-noscroll{overflow:hidden}
 .kvm-cnt-b[disabled]{opacity:.32;cursor:default}
 .kvm-cnt-n{min-width:22px;text-align:center;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
 .kvm-flav.has{border-color:var(--kv-accent)}
+/* пока вкус не набран, нужен только плюс: минус и ноль лишь отнимают место у названия */
+.kvm-flav:not(.has) [data-fl-minus],.kvm-flav:not(.has) .kvm-cnt-n{display:none}
 .kvm-flav.has .kvm-cnt-n{color:var(--kv-accent-2,var(--kv-accent))}
 /* товар без вкусов: тот же счётчик отдельной строкой */
 .kvm-plain{display:flex;align-items:center;gap:11px;background:var(--kv-surface);border:1px solid var(--kv-line);border-radius:11px;padding:10px 12px;margin-bottom:9px}

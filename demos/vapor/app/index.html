@@ -3,152 +3,265 @@
 <head>
 <meta charset="UTF-8">
 <!-- Откуда витрине можно грузить код и куда стучаться. Заголовком его отдать неоткуда:
-     GitHub Pages свои заголовки не даёт, поэтому политика идёт метой.
-     unsafe-eval нужен Babel: он собирает JSX прямо в браузере, без него витрина не
-     нарисуется вовсе. Ограничение на список хостов при этом остаётся в силе. -->
+     GitHub Pages свои заголовки не даёт, поэтому политика идёт метой. -->
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'none';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://telegram.org https://unpkg.com https://esm.sh;
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com;
-  font-src https://fonts.gstatic.com https://cdn.fontshare.com data:;
+  script-src 'self' 'unsafe-inline' https://telegram.org https://esm.sh;
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  font-src https://fonts.gstatic.com data:;
   img-src 'self' data: https:;
   connect-src 'self' https://esm.sh https://vffqnydxofvunwausakv.supabase.co https://telegram.org;
   frame-src https://oauth.telegram.org https://telegram.org;
   form-action 'none';
   base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>KatoVape · Vapor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KatoVape</title>
 <link rel="icon" type="image/png" href="../../../data/photos/cat.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
 <style>
+@property --hole{syntax:'<percentage>';inherits:false;initial-value:0%}
 :root{
-  --bg:#080b10; --panel:#0f141b; --panel2:#141b24; --line:#222c38;
-  --mint:#5ff3d0; --cyan:#65dfff; --violet:#9d8bff; --red:#ff6a86;
-  --txt:#e9f2f4; --mut:#8593a1;
-  --kv-surface:var(--panel); --kv-surface2:var(--panel2); --kv-line:var(--line);
-  --kv-text:var(--txt); --kv-muted:var(--mut); --kv-field:#0c1119;
-  --kv-accent:var(--mint); --kv-accent-2:var(--mint); --kv-accent-ink:#04120e;
-  --kv-radius:14px; --kv-shadow:0 18px 44px rgba(0,0,0,.55);
+  color-scheme:dark;
+  --bg:#050506; --panel:#111114; --panel2:#17171b; --line:#2a2a31;
+  --org:#ff9f0a; --vio:#a78bfa; --peach:#f3a994; --red:#ff6a75;
+  --txt:#f6f4f1; --mut:#a09ca6;
+  --disp:'Sofia Sans Extra Condensed','Arial Narrow',Impact,sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+  --kv-surface:var(--panel2); --kv-surface2:#0e0e11; --kv-line:var(--line);
+  --kv-text:var(--txt); --kv-muted:var(--mut); --kv-field:#0a0a0c;
+  --kv-accent:var(--org); --kv-accent-2:var(--org); --kv-accent-ink:#1b0f00;
+  --kv-radius:16px; --kv-shadow:0 18px 44px rgba(0,0,0,.6);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--txt);font-family:'Hanken Grotesk',system-ui,sans-serif;padding-bottom:92px;overflow-x:hidden}
-#vapor{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 116%,rgba(95,243,208,.09),transparent 60%),radial-gradient(90% 55% at 88% -8%,rgba(101,225,255,.06),transparent 55%)}
-.top,.sticky,#app,.cta{position:relative;z-index:1}
-button{font-family:inherit;cursor:pointer}
-button:disabled{cursor:default}
-.chip:active,.cartbtn:active,.kv-city:active,.cta:active{transform:scale(.985)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:10px}
-.top{position:relative;z-index:20;padding:16px 16px 8px;display:flex;align-items:center;gap:10px}
-.cat-ico{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 0 18px rgba(95,243,208,.3)}
-.cat-ico img{width:100%;height:100%;object-fit:cover;transform:scale(1.7);transform-origin:50% 38%}
-.top h1{font-family:'Clash Display';font-size:17px;font-weight:800}
-.top h1 em{font-style:normal;color:var(--mint)}
-#lang{position:relative;margin-left:auto}#lang .kv-city{padding:8px 12px;font-size:12px}
-.topcart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);background:var(--panel);color:var(--mint);border-radius:11px;cursor:pointer}
-.topcart[hidden]{display:none}
+[hidden]{display:none!important}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--txt);font-family:Onest,system-ui,sans-serif;padding-bottom:96px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+#vapor{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.top,.bar,.bn,#app,.warn{position:relative;z-index:1;max-width:560px;margin-left:auto;margin-right:auto}
+
+/* шапка */
+.top{z-index:20;padding:14px 14px 10px;display:flex;align-items:center;gap:10px}
+.cat-ico{width:38px;height:38px;flex-shrink:0;border-radius:50%;overflow:hidden;background:#fff}
+.cat-ico img,.in-cat img,.bn-cat img{width:100%;height:100%;object-fit:cover;transform:scale(1.7);transform-origin:50% 38%}
+.top h1{font-size:16px;font-weight:800;letter-spacing:-.2px}
+.top h1 em{font-style:normal;color:var(--org)}
+.topcart{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;border:none;background:var(--org);color:#1b0f00;border-radius:50%}
 .topcart svg{width:18px;height:18px}
-.topcart b{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;background:var(--mint);color:#04120e;border-radius:99px;font-size:10.5px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-#lang .kv-city-menu{left:auto;right:0;min-width:150px}
-.sticky{position:sticky;top:0;z-index:10;background:rgba(8,11,16,.82);backdrop-filter:blur(12px);padding:8px 16px 10px}
-#city{position:relative;margin-bottom:8px}
-.kv-city{display:flex;align-items:center;gap:7px;width:100%;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:11px 14px;border-radius:13px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
-.kv-city-pin{color:var(--mint);font-size:9px}.kv-city-car{color:var(--mut);font-size:11px;margin-left:auto}
-.kv-city-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:6px;box-shadow:var(--kv-shadow)}
-.kv-city-menu[hidden]{display:none}
-.kv-city-menu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--txt);padding:11px 12px;border-radius:9px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:inherit}
-.kv-city-menu button.on{color:var(--mint)}
-.srow{display:flex;gap:8px}
-.search{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--txt);padding:11px 14px;font-family:inherit;font-size:14px;outline:none}
-.search:focus{border-color:var(--mint)}
-.cartbtn{border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:0 14px;border-radius:13px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
-.cartbtn b{color:var(--mint)}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:10px}
+.topcart b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;background:var(--vio);color:#12082b;border-radius:99px;font-size:11px;font-weight:800;display:grid;place-items:center}
+
+/* баннер */
+.bn{width:calc(100% - 24px);max-width:536px;height:clamp(380px,108vw,470px);border-radius:30px;overflow:hidden;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#17171b;cursor:pointer}
+.bn-bg,.bn-s{position:absolute;inset:0}
+.bn-word{position:absolute;left:0;right:0;top:5%;display:flex;justify-content:center;overflow:hidden;font-family:var(--disp);font-weight:900;line-height:.86;text-transform:uppercase;color:#fff;padding-top:.06em}
+.bn-word i{font-style:normal;display:block;will-change:transform}
+.bn-pw{position:absolute;left:0;right:0;top:19%;height:61%}
+.bn-pw>div{display:grid;place-items:center;grid-template:100%/100%;width:100%;height:100%;will-change:transform}
+.bn-prod{display:block;height:100%;max-width:78vw;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(0,0,0,.42));animation:bob 5s ease-in-out infinite alternate}
+.bn-cat{width:200px;height:200px;border-radius:50%;overflow:hidden;background:#fff;border:7px solid #1b0f00;animation:bob 5s ease-in-out infinite alternate}
+.bn-f{position:absolute;will-change:transform}
+.bn-f img{display:block;width:100%;animation:drift 6s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes bob{from{transform:translateY(5px) rotate(-1.6deg)}to{transform:translateY(-7px) rotate(1.8deg)}}
+@keyframes drift{from{transform:translateY(-7px) rotate(-9deg)}to{transform:translateY(9px) rotate(11deg)}}
+.bn-shade{position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.bn-foot{position:absolute;left:20px;right:20px;bottom:36px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.bn-foot b{display:block;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.4px;text-wrap:balance}
+.bn-foot span{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.86)}
+.bn-go{flex-shrink:0;border:none;background:#fff;color:#111;font-weight:700;font-size:14px;padding:12px 18px;border-radius:99px;transition:transform .16s var(--out)}
+.bn-go:active{transform:scale(.95)}
+.bn-dots{position:absolute;z-index:5;left:14px;right:14px;bottom:4px;display:flex}
+.bn-dots button{flex:1;height:26px;border:none;background:none;padding:0 3px;display:grid;align-items:center}
+.bn-dots i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.bn-dots i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.bn-dots .was i::after{transform:none}
+.bn-dots .on i::after{animation:fill var(--dur) linear forwards}
+.bn.hold .bn-dots .on i::after{animation-play-state:paused}
+@keyframes fill{to{transform:none}}
+
+/* город и поиск */
+.bar{position:sticky;top:0;z-index:15;display:flex;gap:8px;padding:12px 12px 10px}
+.bar::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg) 72%,transparent);z-index:-1}
+#city{position:relative;flex-shrink:0}
+.kv-city{display:flex;align-items:center;gap:7px;height:46px;border:1px solid var(--line);background:var(--panel);padding:0 14px;border-radius:15px;font-weight:600;font-size:14px}
+.kv-city-pin{color:var(--org);font:11px Arial,sans-serif}.kv-city-car{color:var(--mut);font-size:11px}
+.kv-city-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:180px;background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:6px;box-shadow:var(--kv-shadow)}
+.kv-city-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:12px;border-radius:10px;font-weight:600;font-size:14px}
+.kv-city-menu button.on{color:var(--org)}
+.search{flex:1;min-width:0;height:46px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt);padding:0 15px;font-family:inherit;font-size:16px;outline:none;-webkit-appearance:none}
+.search::placeholder{color:var(--mut);font-size:14px}
+.search:focus{border-color:var(--vio)}
+
+/* каталог */
+.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 12px}
+.hd h2{font-size:27px;font-weight:800;letter-spacing:-.8px;color:var(--org)}
+.hd button{width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;border:none;background:none;color:var(--org)}
+.hd svg{width:23px;height:23px}
+.cats{display:grid;gap:12px;padding:0 12px}
+.cat{--h:176px;position:relative;height:var(--h);border-radius:26px;overflow:hidden;border:1.5px solid var(--line);background:#08080a;transition:height .5s var(--out),border-color .3s}
+.cat::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 130% at 18% 60%,var(--c),transparent 72%);opacity:.32;transition:opacity .4s}
+.cat.open{border-color:var(--vio)}
+.cat.open::before{opacity:.72}
+.cat-hit{position:absolute;inset:0;width:100%;border:none;background:none;text-align:left}
+.cat-hit:focus-visible{outline-offset:-4px;border-radius:24px}
+.cat-tile{position:absolute;left:10px;top:10px;width:41%;height:calc(var(--h) - 23px);transition:height .5s var(--out);border-radius:19px;background:linear-gradient(155deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 45%,rgba(255,255,255,.09));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;place-items:center;overflow:hidden}
+.cat-tile img{height:137px;max-width:94%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.5));transition:transform .55s var(--out)}
+.cat-tile img.ph{height:100%;width:100%;max-width:none;object-fit:cover;filter:none}
+.cat.open .cat-tile img:not(.ph){transform:scale(1.12) rotate(-5deg)}
+.cat-hit:active .cat-tile img{transform:scale(.95)}
+.cat-info{position:absolute;left:calc(41% + 28px);right:18px;top:0;height:173px;display:flex;flex-direction:column;justify-content:center;transition:transform .4s var(--out),opacity .2s}
+.cat.open .cat-info{transform:translateX(-18px);opacity:0}
+.cat-no{display:flex;align-items:center;gap:9px;color:var(--peach);font-size:14px;font-weight:700;margin-bottom:12px}
+.cat-no::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:-9px}
+.cat-no::after{content:"";order:-1;width:36px;height:1px;background:currentColor}
+.cat-no::before{order:-2}
+.cat-info b{font-size:20px;font-weight:700;letter-spacing:-.4px;line-height:1.15;overflow-wrap:anywhere}
+.cat-info small{font-size:13px;color:var(--mut);margin-top:6px}
+.cat-panel{position:absolute;top:10px;right:10px;bottom:10px;left:calc(41% + 20px);border-radius:19px;background:rgba(12,11,17,.56);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);transform:translateX(calc(100% + 14px));visibility:hidden;transition:transform .5s var(--out),visibility 0s .5s;overflow:hidden}
+.cat.open .cat-panel{transform:none;visibility:visible;transition:transform .5s var(--out),visibility 0s}
+.cat-list{height:100%;overflow-y:auto;padding:5px;scrollbar-width:none}
+.cat-list::-webkit-scrollbar{display:none}
+.cat.long .cat-list{padding-bottom:34px;-webkit-mask:linear-gradient(#000 calc(100% - 46px),transparent);mask:linear-gradient(#000 calc(100% - 46px),transparent)}
+.ln{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 8px 6px 6px;border:none;background:none;text-align:left;border-radius:14px}
+.ln:active{background:rgba(255,255,255,.1)}
+.ln img,.ln .no{width:42px;height:42px;flex-shrink:0;border-radius:11px;object-fit:cover;background:var(--panel2)}
+.ln b{display:block;font-size:13.5px;font-weight:600;line-height:1.2}
+.ln small{display:block;font-size:12px;color:var(--org);margin-top:2px;font-weight:600}
+.ln.out b,.ln.out small{color:var(--mut)}
+.ln.out img{filter:grayscale(1);opacity:.55}
+.cat.open.go .ln{animation:lnin .5s var(--out) backwards;animation-delay:calc(90ms + var(--i)*34ms)}
+@keyframes lnin{from{opacity:0;transform:translateX(34px)}}
+
+/* все товары и поиск */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 12px 14px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--mut);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer}
-.chip.on{background:linear-gradient(100deg,var(--mint),var(--cyan));border-color:transparent;color:#04120e}
-/* каталог кубами (как в ElfDuck): плитка на категорию с фото, названием и наличием */
-.cathead{position:relative;z-index:1;padding:16px 16px 2px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cathead h2{font-family:'Clash Display';font-size:16px;font-weight:700;color:var(--txt)}
-.cattoggle{display:flex;gap:6px}
-.cattoggle button{border:1px solid var(--line);background:var(--panel);color:var(--mut);padding:7px 13px;border-radius:11px 4px 11px 4px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
-.cattoggle button.on{background:linear-gradient(100deg,var(--mint),var(--cyan));border-color:transparent;color:#04120e}
-.cubes{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:12px 16px 96px}
-.cube{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--panel2));cursor:pointer;padding:0;opacity:0;transform:translateY(10px);animation:rise .45s forwards}
-.cube:active{transform:scale(.985)}
-.cube img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cube-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,16,.04) 34%,rgba(8,11,16,.86))}
-.cube-label{position:absolute;left:13px;right:12px;bottom:31px;font-family:'Clash Display';font-weight:700;font-size:16px;line-height:1.1;color:#fff;text-align:left;text-shadow:0 2px 12px rgba(0,0,0,.7)}
-.cube-count{position:absolute;left:13px;bottom:12px;font-size:11.5px;font-weight:700;color:var(--mint);text-shadow:0 1px 6px rgba(0,0,0,.75)}
-.cube.cube-all{background:linear-gradient(150deg,var(--mint),var(--cyan))}
-.cube.cube-all .cube-grad{display:none}
-.cube.cube-all .cube-label,.cube.cube-all .cube-count{color:#04120e;text-shadow:none}
-.catback{position:relative;z-index:1;padding:12px 16px 0}
-.backcats{border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:8px 14px;border-radius:11px 4px 11px 4px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
-.sec{position:relative;z-index:1;padding:14px 16px 4px}
-.sec h2{font-family:'Clash Display';font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
-.sec h2 b{color:var(--mint)}
-.row{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:15px;margin-bottom:9px;overflow:hidden;opacity:0;transform:translateY(10px);animation:rise .45s forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.row.is-out{opacity:.5}
-.rhead{display:flex;align-items:center;gap:11px;padding:11px 12px;cursor:pointer}
-.ph{position:relative;width:46px;height:46px;border-radius:12px;overflow:hidden;background:#fff;display:grid;place-items:center;flex-shrink:0}
-.ph span{font-family:'Clash Display';font-size:17px;font-weight:800;color:#dfe6e6}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.rmain{flex:1;min-width:0}
-.rname{font-weight:700;font-size:14px;line-height:1.3}
-.rsub{font-size:11.5px;color:var(--mut);margin-top:2px}
-.rsub b{color:var(--txt)}
-.rsub .from{color:var(--mint)}
-.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.dot.in{background:var(--mint);box-shadow:0 0 10px var(--mint)}
-.dot.new{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.dot.out{background:var(--red)}
-.empty{padding:30px 16px;color:var(--mut);text-align:center;position:relative;z-index:1}
-.cta{position:fixed;left:16px;right:16px;bottom:16px;background:linear-gradient(100deg,var(--mint),var(--cyan));color:#04120e;text-align:center;border:none;font-weight:800;font-family:'Clash Display';font-size:14px;padding:16px;border-radius:15px;box-shadow:0 12px 30px rgba(95,243,208,.35);cursor:pointer;z-index:20}
-@media(prefers-reduced-motion:reduce){.row{animation:none;opacity:1;transform:none}}
-/* корзина (нижний лист) и тост */
-.kvd{position:fixed;inset:0;z-index:90;background:rgba(4,7,11,.72)}
-.kvd[hidden]{display:none}
-.kvd-box{position:absolute;left:0;right:0;bottom:0;max-height:82vh;background:var(--panel2);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;box-shadow:0 -14px 40px rgba(0,0,0,.5)}
+.chip{flex:0 0 auto;height:40px;border:1px solid var(--line);background:var(--panel);color:var(--mut);padding:0 16px;border-radius:99px;font-size:14px;font-weight:600}
+.chip.on{background:var(--org);border-color:var(--org);color:#1b0f00}
+.grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px;padding:0 12px}
+.pc{border:none;background:none;text-align:left;min-width:0;transition:transform .16s var(--out)}
+.pc:active{transform:scale(.97)}
+.pc-ph{display:block;aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--panel2)}
+.pc-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.pc.out .pc-ph img{filter:grayscale(1);opacity:.5}
+.pc-t{display:block;padding:10px 4px 8px}
+.pc-t b{display:block;font-size:15px;font-weight:600;line-height:1.25;margin:0 0 4px}
+.pc-t small{font-size:13px;color:var(--mut)}
+.pc-t small em{font-style:normal;font-weight:700;color:var(--org);margin-right:5px}
+.pc .kv-badges{margin-bottom:6px}
+.empty{padding:36px 16px;color:var(--mut);text-align:center;font-size:15px}
+.warn{padding:26px 28px 6px;color:var(--mut);font-size:12px;line-height:1.5;text-align:center}
+.cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:536px;margin:auto;height:56px;background:var(--org);color:#1b0f00;border:none;font-weight:800;font-size:16px;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.6);z-index:20;transition:transform .16s var(--out)}
+.cta:active{transform:scale(.98)}
+
+/* корзина и тост: их каждая витрина рисует сама */
+.kvd{position:fixed;inset:0;z-index:90;background:rgba(3,3,5,.72)}
+.kvd-box{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:auto;max-height:86vh;background:#0e0e11;border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;overflow-y:auto}
 .kvd-head{display:flex;align-items:center;justify-content:space-between}
-.kvd-title{font-family:'Clash Display';font-size:16px;font-weight:700}
-.kvd-x{border:none;background:none;color:var(--mut);font-size:24px;cursor:pointer}
+.kvd-title{font-size:21px;font-weight:800;letter-spacing:-.4px}
+.kvd-x{width:40px;height:40px;border:none;background:var(--panel2);color:var(--mut);border-radius:50%;font-size:22px}
 .kvd-items{display:flex;flex-direction:column}
-.kvd-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
-.kvd-name{flex:1;font-weight:700}.kvd-name small{display:block;color:var(--mut);font-weight:400}
-.kvd-ctr{display:flex;align-items:center;gap:7px}
-.kvd-ctr button{width:25px;height:25px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer}
-.kvd-sum{color:var(--mint);font-weight:800;min-width:48px;text-align:right;font-size:12.5px}
+.kvd-row{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kvd-name{flex:1;font-weight:600}.kvd-name small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+.kvd-ctr{display:flex;align-items:center;gap:8px}
+.kvd-ctr button{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--panel2)}
+.kvd-sum{color:var(--org);font-weight:700;min-width:52px;text-align:right;font-size:13.5px}
 .kvd-empty{color:var(--mut)}
-.kvd-total{font-family:'Clash Display';font-size:14px;font-weight:700}
+.kvd-total{font-size:17px;font-weight:800}
 .kvd-total s{color:var(--mut);font-weight:400;margin-right:6px}
-.kvd-go{background:linear-gradient(100deg,var(--mint),var(--cyan));color:#04120e;border:none;border-radius:12px;padding:13px;font-weight:800;font-size:13px;cursor:pointer}
-.kvd-clear{background:none;border:none;color:var(--mut);font-size:12px;cursor:pointer}
-.kv-toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:linear-gradient(100deg,var(--mint),var(--cyan));color:#04120e;font-weight:800;font-size:12.5px;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
+.kvd-go{background:var(--org);color:#1b0f00;border:none;border-radius:16px;padding:16px;font-weight:800;font-size:15px}
+.kvd-clear{background:none;border:none;color:var(--mut);font-size:13px;padding:8px}
+.kv-toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#fff;color:#111;font-weight:700;font-size:13.5px;padding:12px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s var(--out);z-index:220;max-width:90vw;text-align:center}
 .kv-toast.show{opacity:1;transform:translate(-50%,0)}
-/* фирменные детали: зерно плёнки и листовые кнопки, как на сайте */
-.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
-.chip{border-radius:11px 4px 11px 4px;transition:border-radius .3s cubic-bezier(.2,.85,.25,1),background .2s,color .2s}
-.chip.on{border-radius:4px 11px 4px 11px}
-.cta,.kvd-go,.kvm-add-cta,.kvm-res-go,.kvc-go,.kvc-apply,.kva-submit,.kva-login-btn,.kvp-ct-apply{
-  border-radius:15px 6px 15px 6px!important;
-  transition:border-radius .3s cubic-bezier(.2,.85,.25,1),filter .2s!important}
-.cta:active,.kvd-go:active,.kvm-add-cta:active{border-radius:6px 15px 6px 15px!important}
+
+/* общие окна ядра под палитру витрины. Префикс body нужен, чтобы перебить стили,
+   которые ядро добавляет в head позже наших */
+body .kvm-box{border-radius:28px 28px 0 0;border-width:1px 0 0;background:#0e0e11}
+body .kvm-photo-big{border-radius:22px}
+body .kvm-name{font-size:22px;letter-spacing:-.5px}
+body .kvm-price{font-size:19px;color:var(--org)}
+body .kvm-add-cta:not([data-add-all]){border-radius:16px;padding:16px;font-size:15px}
+/* выбор вкуса: крупные строки без внутренней прокрутки, поиск прилипает сверху,
+   «В корзину» висит под пальцем, пока что-то набрано */
+body .kvm-photo-big{aspect-ratio:4/3}
+body .kvm-photo-big .kv-photo img{object-fit:cover}
+body .kvm-fsel{min-height:52px;border-radius:16px}
+body .kvm-ftools{position:sticky;top:-21px;z-index:6;gap:8px;margin:0 -18px;padding:10px 18px;background:#0e0e11}
+body .kvm-ffind{order:-1;flex:1 1 100%;height:48px;border-radius:15px;padding:0 16px;font-size:16px}
+body .kvm-fonly,body .kvm-fam{height:40px;padding:0 15px;font-size:13.5px;font-weight:600}
+body .kvm-fonly.on{background:var(--org)}
+body .kvm-fams{flex:1 1 0;width:auto;min-width:0;margin-right:-18px;padding-right:18px}
+body .kvm-fam.on{border-color:var(--vio);color:#fff;background:rgba(167,139,250,.22)}
+body .kvm-flavs{max-height:none;overflow:visible;background:none;border:none;padding:0;margin-top:0;gap:8px}
+body .kvm-flav{min-height:60px;padding:6px 8px 6px 14px;border-radius:17px;display:grid;grid-template:1fr 1fr/6px 1fr auto;column-gap:13px;align-items:center}
+body .kvm-flav-bar{grid-row:1/3;width:6px;height:32px}
+body .kvm-flav-n{align-self:end;font-size:15px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+body .kvm-flav-q{grid-column:2;grid-row:2;align-self:start;justify-self:start;background:none;padding:3px 0 0;font-size:12.5px;line-height:1;font-weight:500}
+body .kvm-flav .kvm-cnt{grid-column:3;grid-row:1/3;gap:4px}
+body .kvm-cnt-b{width:44px;height:44px;border-radius:14px;font-size:22px;font-weight:500}
+body .kvm-cnt-n{min-width:26px;font-size:16px}
+body .kvm-flav.has [data-fl-plus]{background:var(--org);border-color:var(--org);color:#1b0f00}
+body .kvm-box:has([data-add-all]){padding-bottom:104px}
+body .kvm-add-cta[data-add-all]{position:fixed;z-index:9;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;max-width:530px;margin:auto;height:56px;padding:0 16px;border-radius:18px;font-size:16px;box-shadow:0 0 0 14px rgba(14,14,17,.86),0 -18px 30px 10px rgba(14,14,17,.8)}
+body .kvm-flav.sel,body .kvm-flav.has{border-color:var(--vio)}
+body .kvm-flav.sel{box-shadow:inset 0 0 0 1px var(--vio)}
+body .kvm-tier.sel{border-color:var(--vio)}
+body .kvm-taste>b,body .kvm-desc>b,body .kvm-sec-t,body .kvm-cat,body .kvm-tiers-t{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+body .kv-gate{background:rgba(5,5,6,.9)}
+body .kv-gate-box{border-radius:28px;padding:34px 24px}
+body .kv-gate-18{font-family:var(--disp);font-size:96px;line-height:.9}
+body .kv-gate-row button,body .kv-gate-cities button{border-radius:16px;padding:15px 24px;font-size:15px}
+@media(max-width:380px){.top h1{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  /* едет весь слой, а не .kvm-box: transform на нём сбил бы плавающую «В корзину» */
+  .kvm:not([hidden]){animation:lift .42s var(--out)}
+  .kvd:not([hidden]) .kvd-box,.kvfav:not([hidden]) .kvfav-box{animation:sheet .46s var(--out)}
+  .kvp:not([hidden]) .kvp-box{animation:side .46s var(--out)}
+}
+@keyframes sheet{from{transform:translateY(60%)}}
+@keyframes lift{from{transform:translateY(34%);opacity:0}}
+@keyframes side{from{transform:translateX(70%)}}
+
+/* стартовая анимация: кольцо рисуется, буквы выезжают, затем чёрный экран раскрывается дырой */
+#intro{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:22px;overflow:hidden;
+  -webkit-mask:radial-gradient(circle at 50% 42%,transparent var(--hole),#000 calc(var(--hole) + 1%));mask:radial-gradient(circle at 50% 42%,transparent var(--hole),#000 calc(var(--hole) + 1%))}
+#intro.off{animation:hole .85s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes hole{to{--hole:125%}}
+.in-puff{position:absolute;left:50%;top:44%;width:78vmin;height:78vmin;margin:-39vmin;border-radius:50%;background:radial-gradient(circle,var(--pc),transparent 66%);opacity:0;animation:puff 2.2s ease-out forwards var(--pd)}
+@keyframes puff{0%{opacity:0;transform:translate(0,18vmin) scale(.3)}45%{opacity:.5}100%{opacity:.16;transform:translate(var(--px),-14vmin) scale(1.5)}}
+.in-mark{position:relative;width:148px;height:148px}
+.in-mark svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.in-mark circle{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ring 1.15s cubic-bezier(.65,0,.2,1) .1s forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+.in-cat{position:absolute;inset:14px;border-radius:50%;overflow:hidden;background:#fff;animation:pop .8s var(--out) .3s backwards}
+@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-24deg)}}
+.in-word{position:relative;display:flex;overflow:hidden;font-family:var(--disp);font-weight:900;font-size:74px;line-height:.9;padding-top:4px}
+.in-word i{font-style:normal;animation:up .7s var(--out) backwards;animation-delay:calc(.55s + var(--i)*45ms)}
+.in-word i:nth-child(n+5){color:var(--org)}
+@keyframes up{from{transform:translateY(110%)}}
+#intro.off .in-mark,#intro.off .in-word{transition:transform .5s cubic-bezier(.7,0,.8,.3),opacity .3s;transform:scale(1.5);opacity:0}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .bn-prod,.bn-cat,.bn-f img{animation:none!important}
+}
 </style>
 </head>
 <body>
-<canvas id="vapor"></canvas>
-<div class="grain" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true">
+  <div class="in-puff" style="--pc:#a78bfa;--px:-20vmin;--pd:.1s"></div>
+  <div class="in-puff" style="--pc:#ff9f0a;--px:22vmin;--pd:.35s"></div>
+  <div class="in-mark">
+    <svg viewBox="0 0 148 148"><defs><linearGradient id="ig"><stop stop-color="#ff9f0a"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle cx="74" cy="74" r="71" pathLength="1" stroke="url(#ig)"/></svg>
+    <div class="in-cat"><img src="../../../data/photos/cat.png" alt=""></div>
+  </div>
+  <div class="in-word"></div>
+</div>
+<canvas id="vapor" aria-hidden="true"></canvas>
 
 <div class="top">
-  <div class="cat-ico"><img id="logoImg" src="../../../data/photos/cat.png" alt="" onerror="this.style.display='none'"></div>
-  <div><h1>KATO<em>VAPE</em></h1></div>
+  <div class="cat-ico"><img id="logoImg" src="../../../data/photos/cat.png" alt=""></div>
+  <h1>KATO<em>VAPE</em></h1>
   <div id="lang"></div>
   <button class="topcart" id="topCart" hidden aria-label="Корзина" onclick="KV.openCart()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.6 11.2a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20 8H6"/></svg>
@@ -156,233 +269,372 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-o
   </button>
   <div id="profile"></div>
 </div>
-<div class="sticky">
-  <div id="city"></div>
-  <div class="srow">
-    <input class="search" id="q" type="search">
-    <button class="cartbtn" id="cartFab" onclick="KV.openCart()"></button>
-  </div>
-  <div class="chips" id="chips"></div>
-</div>
-<div id="app"></div>
-<button class="cta" id="cta"></button>
 
+<section class="bn" id="bn" aria-roledescription="carousel"></section>
+
+<div class="bar">
+  <div id="city"></div>
+  <input class="search" id="q" type="search" autocomplete="off" enterkeyhint="search">
+</div>
+<main id="app"></main>
+<p class="warn" id="warn"></p>
+<button class="cta" id="cta" hidden></button>
+
+<script>
+// Старт идёт до загрузки магазина: каталог подтягивается, пока играет анимация.
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const intro = {
+  el: document.getElementById('intro'),
+  done: false,
+  wait: [],
+  end() {
+    if (this.done) return;
+    this.done = true;
+    this.el.classList.add('off');
+    this.wait.forEach(f => f());
+    setTimeout(() => this.el.remove(), 900);
+  }
+};
+intro.el.querySelector('.in-word').innerHTML = [...'KATOVAPE'].map((c, i) => '<i style="--i:' + i + '">' + c + '</i>').join('');
+intro.el.onclick = () => intro.end();
+setTimeout(() => intro.end(), calm ? 0 : 2000);
+</script>
 <script src="../../../shared/config.js?v=ed39e448"></script>
 <script src="../../../shared/tints.js?v=4fe2857b"></script>
-<script src="../../../shared/core.js?v=22134f7a"></script>
+<script src="../../../shared/core.js?v=1c83b742"></script>
 <script src="../../../shared/auth.js?v=ca6e25b6"></script>
 <script src="../../../shared/pay.js?v=8e772f69"></script>
 <script>
-// живой дым: дрейфующее fBm-поле шума (тайлящаяся текстура печётся один раз).
-(function(){
-  const cv=document.getElementById('vapor'); if(!cv) return;
-  const ctx=cv.getContext('2d'); if(!ctx) return;
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let W,H,raf;
-  const N=512, tex=document.createElement('canvas'); tex.width=tex.height=N;
-  (function bake(){
-    const raw=document.createElement('canvas'); raw.width=raw.height=N;
-    const rg=raw.getContext('2d'), img=rg.createImageData(N,N), sm=x=>x*x*(3-2*x);
-    function oct(p){ const a=new Float32Array(p*p); for(let i=0;i<a.length;i++) a[i]=Math.random(); return {a,p}; }
-    const O=[oct(4),oct(8),oct(16),oct(32),oct(64)], A=[.5,.27,.15,.09,.05];
-    function s(o,u,v){ const p=o.p, fu=u*p, fv=v*p, x0=Math.floor(fu)%p, y0=Math.floor(fv)%p,
-      x1=(x0+1)%p, y1=(y0+1)%p, tx=sm(fu-Math.floor(fu)), ty=sm(fv-Math.floor(fv)),
-      a=o.a[y0*p+x0], b=o.a[y0*p+x1], c=o.a[y1*p+x0], d=o.a[y1*p+x1];
-      return (a*(1-tx)+b*tx)*(1-ty)+(c*(1-tx)+d*tx)*ty; }
-    for(let y=0;y<N;y++) for(let x=0;x<N;x++){
-      let v=0,u=x/N,w=y/N; for(let k=0;k<O.length;k++) v+=A[k]*s(O[k],u,w);
-      v=Math.min(1,Math.max(0,(v-0.47)/0.42)); v=Math.pow(v*v*(3-2*v),1.15);
-      const i=(y*N+x)*4; img.data[i]=226; img.data[i+1]=247; img.data[i+2]=251; img.data[i+3]=v*235; }
-    rg.putImageData(img,0,0);
-    const g=tex.getContext('2d'); g.filter='blur(3px)';
-    for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++) g.drawImage(raw,i*N,j*N);
-    g.filter='none';
-  })();
-  const pat=ctx.createPattern(tex,'repeat');
-  const canMatrix=typeof DOMMatrix!=='undefined' && pat && pat.setTransform;
-  const L=[ {sc:3.0,sx:4,sy:8,wob:22,a:.56}, {sc:1.9,sx:-6,sy:13,wob:34,a:.38}, {sc:1.2,sx:3,sy:19,wob:46,a:.24} ];
-  function resize(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
-  function layer(l,i,t){ if(canMatrix){ const m=new DOMMatrix();
-      m.translateSelf(t*0.001*l.sx + Math.sin(t*0.00016+i*2.1)*l.wob, -t*0.001*l.sy).scaleSelf(l.sc); pat.setTransform(m); }
-    ctx.globalAlpha=l.a; ctx.globalCompositeOperation='screen'; ctx.fillStyle=pat; ctx.fillRect(0,0,W,H); }
-  function draw(t){ ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; ctx.clearRect(0,0,W,H);
-    for(let i=0;i<L.length;i++) layer(L[i],i,t);
-    ctx.globalAlpha=1; ctx.globalCompositeOperation='destination-in';
-    const gr=ctx.createLinearGradient(0,0,0,H);
-    gr.addColorStop(0,'rgba(0,0,0,.04)'); gr.addColorStop(.4,'rgba(0,0,0,.15)');
-    gr.addColorStop(.72,'rgba(0,0,0,.42)'); gr.addColorStop(1,'rgba(0,0,0,.8)');
-    ctx.fillStyle=gr; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='source-over'; }
-  function loop(t){ draw(t); raf=requestAnimationFrame(loop); }
-  resize(); if(reduce) draw(9000); else loop(0);
-  addEventListener('resize',()=>{ resize(); if(reduce) draw(9000); });
-  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ cancelAnimationFrame(raf); raf=0; } else if(!reduce&&!raf) loop(performance.now()); });
-})();
-</script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const ART = '../../../data/banner/', PHOTO = '../../../data/photos/';
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const inTg = !!(tg && tg.initData);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.8/babel.min.js" integrity="sha384-Ux6uBqExf/7ahsSNrA9VI7vuaw6sKjDoVdjdUxmIoL2qdlzFVZ157sTi6JK3Z9Q8" crossorigin="anonymous"></script>
-<script type="text/plain" id="vaporApp">
-const { useState, useEffect, useMemo } = React;
-const tg = window.Telegram && window.Telegram.WebApp;
-const inTg = !!(tg && tg.initData);
-let mainBtnBound = false;   // главную кнопку Telegram подписываем один раз
-let mainBtnTimer = 0;       // серию нажатий схлопываем в одно обновление кнопки
-if (inTg) {
-  tg.ready(); tg.expand(); tg.setHeaderColor('#080b10'); tg.setBackgroundColor('#080b10');
-}
-// Кнопка «назад» в шапке Telegram. Раньше она звала history.back(), но бот открывает
-// витрину напрямую, истории для возврата нет, и кнопка просто ничего не делала.
-// Теперь она закрывает то, что открыто поверх, затем возвращает к категориям,
-// а на самом верхнем экране сворачивает приложение.
-function tgBack(view, setView, setCat) {
-  const layers = ['kvg', 'kvm', 'kvc', 'kva', 'kvp', 'kvd'];
-  for (const id of layers) {
-    const el = document.getElementById(id);
-    if (el && !el.hidden) {
+  const TXT = {
+    ru: { title: 'Каталог', all: 'Все', have: 'В наличии', of: 'из', none: 'Нет в наличии', from: 'от', look: 'Смотреть', grid: 'Показать все товары', rows: 'Показать категории' },
+    uk: { title: 'Каталог', all: 'Усі', have: 'В наявності', of: 'з', none: 'Немає в наявності', from: 'від', look: 'Дивитися', grid: 'Показати всі товари', rows: 'Показати категорії' },
+    pl: { title: 'Katalog', all: 'Wszystko', have: 'Dostępne', of: 'z', none: 'Brak w magazynie', from: 'od', look: 'Zobacz', grid: 'Pokaż wszystkie produkty', rows: 'Pokaż kategorie' }
+  };
+  const tx = k => (TXT[KV.lang] || TXT.ru)[k];
+
+  // Оформление категорий. word: крупное слово на слайде, fr: предметы вокруг товара,
+  // [картинка, слева %, сверху %, ширина px]. Категория, которой тут нет (завели в панели),
+  // покажется в каталоге с фото первого товара, а в баннер не попадёт.
+  const LOOK = {
+    liquids: { c: '#8b3fd1', bg: 'radial-gradient(circle at 50% 38%,#b45cf0,#6a21b0 62%,#3f0f78)',
+      word: { ru: 'Жижа', uk: 'Рідини', pl: 'Liquidy' },
+      fr: [['dragon', -6, 36, 104], ['blackberry', 73, 25, 92], ['strawberry', 70, 52, 104], ['blueberry', 13, 62, 58], ['mint', 8, 23, 56]] },
+    disposables: { c: '#d8368f', bg: 'radial-gradient(circle at 50% 38%,#ff6bb0,#d42a83 60%,#7e0f50)',
+      word: { ru: 'Одноразки', uk: 'Одноразки', pl: 'Jednorazówki' },
+      fr: [['raspberry', -7, 26, 100], ['blackberry', 79, 60, 84], ['blueberry', 85, 26, 54], ['mint', 4, 66, 54]] },
+    pods: { c: '#2f6df0', bg: 'radial-gradient(circle at 50% 38%,#5fa4ff,#2560df 60%,#102f85)',
+      word: { ru: 'Поды', uk: 'Поди', pl: 'Pody' },
+      fr: [['gum', -6, 56, 92], ['gum', 82, 24, 74]] },
+    cartridges: { c: '#f07c12', bg: 'radial-gradient(circle at 50% 38%,#ffb443,#f07b0c 60%,#a34300)',
+      word: { ru: 'Картриджи', uk: 'Картриджі', pl: 'Kartridże' },
+      fr: [['watermelon', -8, 58, 112], ['slice', 78, 26, 92]] },
+    snus: { c: '#0f9c86', bg: 'radial-gradient(circle at 50% 38%,#35d3b4,#0b917c 60%,#04493f)',
+      word: { ru: 'Снюс', uk: 'Снюс', pl: 'Snus' },
+      fr: [['gum', -7, 28, 104], ['leaf', 72, 23, 108], ['gum', 78, 60, 86], ['leaf', 0, 61, 82]] }
+  };
+  const PROMO = { bg: 'radial-gradient(circle at 50% 38%,#ffc65c,#ff9f0a 55%,#c25e00)', word: { ru: 'Скоро', uk: 'Скоро', pl: 'Wkrótce' },
+    fr: [['strawberry', -5, 30, 92], ['raspberry', 78, 28, 88], ['blueberry', 82, 60, 60], ['mint', 5, 62, 64]] };
+
+  const state = { open: null, grid: false, cat: 'all', q: '' };
+  const live = c => c.items.filter(i => KV.status(i) !== 'out').length;
+  const stockLine = c => !live(c) ? tx('none') : tx('have') + ' ' + live(c) + ' ' + tx('of') + ' ' + c.items.length;
+  const priceOf = i => i.tiers && i.tiers.length > 1
+    ? tx('from') + ' ' + String(i.tiers[i.tiers.length - 1].p).replace('.', ',') + ' zł' : KV.price(i);
+
+  /* ---------- баннер ---------- */
+  const bn = $('bn'), DUR = 4600;
+  let slides = [], at = -1, timer = 0, left = DUR, since = 0, held = true, seen = true, busy = false, bnKey = '';
+  bn.style.setProperty('--dur', DUR + 'ms');
+
+  function buildSlides() {
+    // пересобираем, только если поменялись язык, город или остатки
+    const cats = KV.db.categories.filter(c => LOOK[c.id] && c.items.length);
+    const key = KV.lang + '|' + cats.map(c => c.id + KV.catName(c) + stockLine(c)).join();
+    if (key === bnKey) return;
+    bnKey = key;
+    slides = cats.map(c => ({ id: c.id, look: LOOK[c.id], img: c.id, title: KV.catName(c), text: stockLine(c), btn: tx('look') }));
+    slides.push({ id: null, look: PROMO, title: KV.ui('bnTitle'), text: KV.ui('bnText'), btn: KV.ui('bnBtn') });
+    bn.innerHTML = '<div class="bn-dots">' + slides.map((s, i) => '<button data-to="' + i + '" aria-label="' + esc(s.title) + '"><i></i></button>').join('') + '</div>';
+    const keep = at < 0 ? 0 : Math.min(at, slides.length - 1);
+    at = -1; busy = false;
+    if (intro.done) show(keep, 1);
+  }
+  function slideEl(s) {
+    const el = document.createElement('div');
+    el.className = 'bn-s';
+    const w = s.look.word[KV.lang] || s.look.word.ru;
+    el.innerHTML = '<div class="bn-bg" style="background:' + s.look.bg + '"></div>' +
+      '<div class="bn-word" aria-hidden="true">' + [...w].map(c => '<i>' + esc(c) + '</i>').join('') + '</div>' +
+      s.look.fr.slice(0, 2).map(fruit).join('') +
+      '<div class="bn-pw"><div>' +
+      (s.img ? '<img class="bn-prod" src="' + ART + s.img + '.webp" alt="" draggable="false">'
+             : '<div class="bn-cat"><img src="' + esc(KV.cityLogo()) + '" alt="" draggable="false"></div>') + '</div></div>' +
+      s.look.fr.slice(2).map(fruit).join('') +
+      '<div class="bn-shade"></div><div class="bn-foot"><div><b>' + esc(s.title) + '</b><span>' + esc(s.text) + '</span></div>' +
+      '<button class="bn-go">' + esc(s.btn) + '</button></div>';
+    return el;
+  }
+  function fruit(f, i) {
+    return '<div class="bn-f" style="left:' + f[1] + '%;top:' + f[2] + '%;width:' + f[3] + 'px"><img src="' + ART + 'f-' + f[0] +
+      '.webp" alt="" draggable="false" style="--d:-' + (i * 1.7 + f[1] % 3) + 's"></div>';
+  }
+  // слово растягиваем на ширину баннера, но не выше трети
+  function fitWord(el) {
+    const w = el.querySelector('.bn-word');
+    w.style.fontSize = '100px';
+    const sum = [...w.children].reduce((a, i) => a + i.getBoundingClientRect().width, 0) || 1;
+    w.style.fontSize = Math.min((bn.clientWidth - 24) / sum * 100, bn.clientHeight * .47) + 'px';
+  }
+  function show(n, dir) {
+    if (busy || n === at || !slides[n]) return;
+    const old = bn.querySelector('.bn-s'), el = slideEl(slides[n]);
+    at = n;
+    bn.insertBefore(el, bn.querySelector('.bn-dots'));
+    fitWord(el);
+    bn.querySelectorAll('.bn-dots button').forEach((b, i) => { b.className = i < n ? 'was' : ''; if (i === n) { void b.offsetWidth; b.className = 'on'; } });
+    left = DUR; arm();
+    const next = slides[(n + 1) % slides.length];
+    if (next.img) new Image().src = ART + next.img + '.webp';
+    if (calm || !el.animate) { if (old) old.remove(); return; }
+
+    busy = true;
+    const out = 'cubic-bezier(.16,1,.3,1)', io = 'cubic-bezier(.7,0,.2,1)';
+    const go = (e, kf, o) => e.animate(kf, Object.assign({ duration: 950, easing: out, fill: 'backwards' }, o));
+    go(el.querySelector('.bn-bg'), [{ clipPath: 'circle(0% at ' + (dir > 0 ? 100 : 0) + '% 45%)' }, { clipPath: 'circle(150% at ' + (dir > 0 ? 100 : 0) + '% 45%)' }], { duration: 900, easing: io });
+    el.querySelectorAll('.bn-word i').forEach((e, i) => go(e, [{ transform: 'translateY(108%)' }, { transform: 'none' }], { delay: 230 + i * 34 }));
+    go(el.querySelector('.bn-pw>div'), [{ transform: 'translateX(' + dir * 105 + '%) rotate(' + dir * 26 + 'deg) scale(.7)' }, { transform: 'none' }], { delay: 130, duration: 1100 });
+    el.querySelectorAll('.bn-f').forEach((e, i) => go(e, [{ transform: 'translate(' + dir * (190 + i * 70) + 'px,' + (i % 2 ? 90 : -70) + 'px) rotate(' + dir * 130 + 'deg) scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 240 + i * 55, duration: 1150 }));
+    go(el.querySelector('.bn-shade'), [{ opacity: 0 }, { opacity: 1 }], { delay: 200 });
+    go(el.querySelector('.bn-foot'), [{ transform: 'translateY(22px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 430, duration: 700 });
+    if (old) {
+      const leave = { duration: 560, easing: 'cubic-bezier(.6,0,.85,.35)', fill: 'forwards' };
+      // уходящий товар остаётся над новым фоном, пока не вылетит за край
+      const ghost = old.cloneNode(true);
+      ghost.querySelectorAll('.bn-bg,.bn-shade,.bn-word,.bn-foot').forEach(e => e.remove());
+      ghost.style.zIndex = 3; ghost.style.pointerEvents = 'none';
+      old.querySelectorAll('.bn-pw,.bn-f,.bn-foot').forEach(e => { e.style.visibility = 'hidden'; });
+      bn.insertBefore(ghost, bn.querySelector('.bn-dots'));
+      ghost.querySelector('.bn-pw>div').animate([{ transform: 'none' }, { transform: 'translateX(' + -dir * 105 + '%) rotate(' + -dir * 24 + 'deg) scale(.75)' }], leave);
+      ghost.querySelectorAll('.bn-f').forEach((e, i) => e.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + -dir * (230 + i * 60) + 'px,' + (i % 2 ? -60 : 50) + 'px) rotate(' + -dir * 110 + 'deg)', opacity: 0 }], leave));
+      old.querySelectorAll('.bn-word i').forEach((e, i) => e.animate([{ transform: 'none' }, { transform: 'translateY(-108%)' }], Object.assign({}, leave, { duration: 420, delay: i * 18 })));
+      setTimeout(() => ghost.remove(), 580);
+    }
+    setTimeout(() => { if (old) old.remove(); busy = false; }, 960);
+  }
+  const step = d => show((at + d + slides.length) % slides.length, d);
+  function arm() {
+    clearTimeout(timer);
+    bn.classList.toggle('hold', held || !seen);
+    if (held || !seen || calm || at < 0) return;
+    since = Date.now();
+    timer = setTimeout(() => step(1), left);
+  }
+  function recheck() {
+    const stop = !intro.done || document.hidden || document.body.classList.contains('kv-noscroll') ||
+      !!document.querySelector('.kv-gate') || ['kvd', 'kvfav', 'kvp', 'kvm'].some(id => $(id) && !$(id).hidden);
+    if (stop === held) return;
+    if (stop) left = Math.max(600, left - (Date.now() - since));
+    held = stop; arm();
+  }
+  document.addEventListener('visibilitychange', recheck);
+  new MutationObserver(recheck).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  new IntersectionObserver(e => {
+    const now = e[0].isIntersecting;
+    if (now === seen) return;
+    if (!now && !held) left = Math.max(600, left - (Date.now() - since));
+    seen = now; arm();
+  }, { threshold: .25 }).observe(bn);
+  addEventListener('resize', () => { bn.querySelectorAll('.bn-s').forEach(fitWord); });
+
+  let px = null, py = 0, swiped = false;
+  bn.addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; swiped = false; });
+  addEventListener('pointerup', e => {
+    if (px == null) return;
+    const dx = e.clientX - px, dy = e.clientY - py; px = null;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) { swiped = true; step(dx < 0 ? 1 : -1); }
+  });
+  addEventListener('pointercancel', () => { px = null; });
+  bn.onclick = e => {
+    if (swiped) { swiped = false; return; }
+    const d = e.target.closest('[data-to]');
+    if (d) { const n = +d.dataset.to; show(n, n > at ? 1 : -1); return; }
+    const s = slides[at]; if (!s) return;
+    KV.track('banner', { id: s.id || 'promo' });
+    if (!s.id) { KV.openChannel(); return; }
+    clearSearch(); state.grid = false; state.open = null; draw();
+    toggle(s.id);
+    const row = document.querySelector('.cat[data-c="' + s.id + '"]');
+    if (row) scrollTo({ top: row.getBoundingClientRect().top + scrollY - 80, behavior: calm ? 'auto' : 'smooth' });
+  };
+
+  /* ---------- каталог ---------- */
+  const ICON = {
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>',
+    rows: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="17" height="6.5" rx="1.8"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.8"/></svg>'
+  };
+  const img = i => '<img src="' + PHOTO + encodeURIComponent(i.id) + '.jpg" alt="" loading="lazy" decoding="async" data-ph>';
+
+  function rowHTML(c, n) {
+    const L = LOOK[c.id], items = KV.sortItems(c.items);
+    const pic = L ? '<img src="' + ART + c.id + '.webp" alt="">' : (items[0] ? '<img class="ph" src="' + PHOTO + encodeURIComponent(items[0].id) + '.jpg" alt="" data-ph>' : '');
+    return '<article class="cat' + (items.length > 6 ? ' long' : '') + '" data-c="' + esc(c.id) + '" data-n="' + items.length + '" style="--c:' + (L ? L.c : '#5b5870') + '">' +
+      '<button class="cat-hit" aria-expanded="false"><span class="cat-tile">' + pic + '</span>' +
+      '<span class="cat-info"><span class="cat-no">' + String(n + 1).padStart(2, '0') + '</span><b>' + esc(KV.catName(c)) + '</b><small>' + stockLine(c) + '</small></span></button>' +
+      '<div class="cat-panel"><div class="cat-list">' + items.map((i, k) => {
+        const out = KV.status(i) === 'out';
+        return '<button class="ln' + (out ? ' out' : '') + '" data-id="' + esc(i.id) + '" style="--i:' + Math.min(k, 8) + '">' + img(i) +
+          '<span><b>' + esc(i.name) + '</b><small>' + (out ? tx('none') : priceOf(i)) + '</small></span></button>';
+      }).join('') + '</div></div></article>';
+  }
+  function cardHTML(i) {
+    const out = KV.status(i) === 'out';
+    return '<button class="pc' + (out ? ' out' : '') + '" data-id="' + esc(i.id) + '"><span class="pc-ph">' + img(i) + '</span><span class="pc-t">' + KV.badgesHTML(i) +
+      '<b>' + esc(i.name) + '</b><small><em>' + priceOf(i) + '</em>' + (out ? tx('none') : KV.qty(i) + ' ' + esc(KV.t('pcs'))) + '</small></span></button>';
+  }
+  function draw() {
+    const q = state.q.trim().toLowerCase(), cats = KV.db.categories, grid = state.grid || !!q;
+    let h = '<div class="hd"><h2>' + tx('title') + '</h2>' + (q ? '' :
+      '<button id="mode" aria-label="' + tx(state.grid ? 'rows' : 'grid') + '">' + ICON[state.grid ? 'rows' : 'grid'] + '</button>') + '</div>';
+    if (grid) {
+      if (!q) h += '<div class="chips">' + [{ id: 'all' }].concat(cats).map(c =>
+        '<button class="chip' + (c.id === state.cat ? ' on' : '') + '" data-chip="' + esc(c.id) + '">' + (c.name ? esc(KV.catName(c)) : tx('all')) + '</button>').join('') + '</div>';
+      const items = KV.sortItems(cats.filter(c => q || state.cat === 'all' || c.id === state.cat).flatMap(c => c.items)).filter(i => KV.match(i, q));
+      h += items.length ? '<div class="grid">' + items.map(cardHTML).join('') + '</div>' : '<p class="empty">' + esc(KV.t('empty')) + '</p>';
+    } else h += '<div class="cats">' + cats.filter(c => c.items.length).map(rowHTML).join('') + '</div>';
+    const list = document.querySelector('.cat.open .cat-list'), keep = list ? list.scrollTop : 0;
+    const chips = document.querySelector('.chips'), cx = chips ? chips.scrollLeft : 0;
+    $('app').innerHTML = h;
+    if (chips && document.querySelector('.chips')) document.querySelector('.chips').scrollLeft = cx;
+    if (!grid && state.open) { paint(false); const l = document.querySelector('.cat.open .cat-list'); if (l) l.scrollTop = keep; }
+  }
+  // высота открытой строки: по числу линеек, но не выше шести с половиной
+  function paint(anim) {
+    document.querySelectorAll('.cat').forEach(el => {
+      const on = el.dataset.c === state.open;
+      el.classList.toggle('go', on && anim);
+      el.classList.toggle('open', on);
+      el.querySelector('.cat-hit').setAttribute('aria-expanded', on);
+      el.style.setProperty('--h', on ? Math.max(176, Math.min(el.querySelector('.cat-list').scrollHeight, 356) + 23) + 'px' : '176px');
+    });
+  }
+  function toggle(id) { state.open = state.open === id ? null : id; paint(true); if (state.open) KV.track('open_cat', { id }); }
+  function clearSearch() { state.q = ''; $('q').value = ''; }
+
+  $('app').onclick = e => {
+    const p = e.target.closest('[data-id]'); if (p) { KV.openProduct(p.dataset.id); return; }
+    const chip = e.target.closest('[data-chip]'); if (chip) { state.cat = chip.dataset.chip; draw(); return; }
+    if (e.target.closest('#mode')) { state.grid = !state.grid; state.cat = 'all'; draw(); return; }
+    const c = e.target.closest('.cat-hit'); if (c) toggle(c.parentNode.dataset.c);
+  };
+  // фото может не быть: вместо битой картинки остаётся ровная плашка
+  $('app').addEventListener('error', e => {
+    if (e.target.matches && e.target.matches('[data-ph]')) { const s = document.createElement('span'); s.className = 'no'; e.target.replaceWith(s); }
+  }, true);
+  $('q').oninput = e => { state.q = e.target.value; if (KV.db) draw(); };
+
+  /* ---------- корзина и Telegram ---------- */
+  // Сумма та же, что стоит итогом в самой корзине: с доставкой и скидкой.
+  const cartLabel = n => KV.t('cart') + ' (' + n + ') · ' + String(KV.grandTotal()).replace('.', ',') + ' zł';
+  let btnTimer = 0, btnBound = false;
+  function onCart() {
+    const n = KV.cartCount(), cta = $('cta');
+    $('topCart').hidden = !n; $('topCartN').textContent = n || '';
+    if (!inTg) { cta.hidden = !n; cta.textContent = cartLabel(n); cta.onclick = () => KV.openCart(); return; }
+    // Кнопку рисует сам Telegram, каждая правка едет к нему сообщением: при быстрых
+    // нажатиях они копились очередью, поэтому серию схлопываем в одно обновление.
+    clearTimeout(btnTimer);
+    btnTimer = setTimeout(() => {
+      const cur = KV.cartCount();
+      tg.MainButton.setParams({ text: cartLabel(cur), color: '#ff9f0a', text_color: '#1b0f00' });
+      if (cur) tg.MainButton.show(); else tg.MainButton.hide();
+    }, 60);
+    if (!btnBound) { btnBound = true; tg.MainButton.onClick(() => { if (KV.cartCount()) KV.openCart(); }); }
+    document.body.style.paddingBottom = '20px';
+  }
+  // «Назад» закрывает верхнее окно, потом поиск, потом список, и только затем приложение
+  function onBack() {
+    for (const id of ['kvg', 'kvm', 'kvfav', 'kvc', 'kva', 'kvp', 'kvd']) {
+      const el = $(id);
+      if (!el || el.hidden) continue;
       const x = el.querySelector('.' + id + '-x');
-      if (x) { x.click(); return; }
-      el.hidden = true;
-      document.body.classList.remove('kv-noscroll');
+      if (x) x.click(); else { el.hidden = true; document.body.classList.remove('kv-noscroll'); }
       return;
     }
+    if (state.q) { clearSearch(); draw(); return; }
+    if (state.grid) { state.grid = false; draw(); return; }
+    if (state.open) { toggle(state.open); return; }
+    tg.close();
   }
-  if (view === 'list') { setCat('all'); setView('cats'); return; }
-  tg.close();
-}
-// подписи и эмодзи для каталога кубами
-const CATD={
-  ru:{title:'Наш каталог',cats:'Категории',all:'Все товары'},
-  uk:{title:'Наш каталог',cats:'Категорії',all:'Усі товари'},
-  pl:{title:'Nasz katalog',cats:'Kategorie',all:'Wszystko'}
-};
-function App(){
-  const [tick,setTick]=useState(0); const [ready,setReady]=useState(false);
-  const [cat,setCat]=useState('all'); const [q,setQ]=useState('');
-  const [view,setView]=useState('cats');   // 'cats': сетка кубов, 'list': товары
-  useEffect(()=>{
-    const qi=document.getElementById('q');
-    qi.addEventListener('input',e=>setQ(e.target.value));
-    KV.init({ app:true, render(){ chrome(); setTick(t=>t+1); }, cart:cartHook, fail(){ setReady(true); } });
-    setReady(true);
-  },[]);
-  // кнопка «назад» Telegram должна знать текущий экран, поэтому вешаем её здесь
-  useEffect(()=>{
-    if(!inTg) return;
-    const onBack = () => tgBack(view, setView, setCat);
-    tg.BackButton.onClick(onBack);
-    tg.BackButton.show();
-    return () => { try { tg.BackButton.offClick(onBack); } catch(e){} };
-  },[view]);
-  const cd = k => (CATD[KV.lang]||CATD.ru)[k];
-  const showCats = view==='cats' && !q.trim();
-  // на экране категорий верхняя лента чипов не нужна, прячем её
-  useEffect(()=>{ const s=document.querySelector('.chips'); if(s) s.style.display=showCats?'none':'flex'; },[showCats,tick]);
-  // чипы строит chrome() по текущей категории, перерисовываем при её смене
-  useEffect(()=>{ if(ready&&KV.db&&view==='list') chrome(); },[cat,view]);
-  function catThumb(c){ const it=c.items.find(i=>KV.status(i)!=='out')||c.items[0]; return it?'../../../data/photos/'+it.id+'.jpg':''; }
-  function catCount(c){ return c.items.filter(i=>KV.status(i)!=='out').length+'/'+c.items.length; }
-  function chrome(){ document.getElementById('q').placeholder=KV.t('search'); document.getElementById('logoImg').src=KV.cityLogo();
-    const cs=[{id:'all',name:null},...KV.db.categories];
-    document.getElementById('chips').innerHTML=cs.map(c=>'<button class="chip'+(c.id===cat?' on':'')+'" data-c="'+c.id+'">'+
-      (c.name?KV.catName(c):({ru:'Все',uk:'Всі',pl:'Wszystko'}[KV.lang]))+'</button>').join('');
-  }
-  // Подпись кнопки корзины. Сумма берётся ТА ЖЕ, что стоит итогом в самой корзине: раньше
-  // тут была стоимость товаров без доставки и скидки, и два числа на одном экране честно
-  // расходились, стоило выбрать доставку или ввести промокод.
-  function cartLabel(n){ return KV.t('cart')+' ('+n+') · '+KV.grandTotal()+' zł'; }
-  function cartHook(){ const n=KV.cartCount(); document.getElementById('cartFab').innerHTML=KV.t('cart')+(n?' <b>'+n+'</b>':'');
-    // иконка корзины в шапке появляется, только когда в корзине что-то есть
-    const tc=document.getElementById('topCart'); if(tc){ tc.hidden=!n; document.getElementById('topCartN').textContent=n||''; }
-    const cta=document.getElementById('cta');
-    if(inTg){
-      // Кнопку рисует сам Telegram, и каждая правка уезжает к нему отдельным сообщением.
-      // При быстрых нажатиях плюса они копились очередью, и на кнопке висело состояние на
-      // шаг назад. Поэтому серию нажатий схлопываем в одно обновление последним значением.
-      clearTimeout(mainBtnTimer);
-      mainBtnTimer=setTimeout(()=>{
-        const cur=KV.cartCount();
-        tg.MainButton.setParams({text:cartLabel(cur),color:'#5ff3d0',text_color:'#04120e'});
-        if(cur) tg.MainButton.show(); else tg.MainButton.hide();
-      },60);
-      // обработчик вешаем один раз: cartHook зовётся на каждое изменение корзины
-      if(!mainBtnBound){ mainBtnBound=true; tg.MainButton.onClick(()=>{ if(KV.cartCount()) KV.openCart(); }); }
-      cta.style.display='none'; document.body.style.paddingBottom='20px'; }
-    else { cta.style.display=n?'':'none'; cta.textContent=cartLabel(n); cta.onclick=()=>KV.openCart(); }
-  }
-  document.getElementById('chips').onclick=e=>{ const b=e.target.closest('.chip'); if(b){ setCat(b.dataset.c); } };
-
-  const groups=useMemo(()=>{
-    if(!ready||!KV.db) return [];
-    const g=[];
-    for(const c of KV.db.categories){
-      if(cat!=='all'&&c.id!==cat) continue;
-      const items=KV.sortItems(c.items).filter(i=>KV.match(i,q.trim().toLowerCase()));
-      if(!items.length) continue;
-      g.push({c,items,have:items.filter(i=>KV.status(i)!=='out').length});
-    }
-    return g;
-  },[tick,ready,cat,q]);
-
-  if(showCats){
-    const cs = ready && KV.db ? KV.db.categories : [];
-    return (
-      <React.Fragment>
-        <div className="cathead">
-          <h2>{cd('title')}</h2>
-          <div className="cattoggle">
-            <button className="on">{cd('cats')}</button>
-            <button onClick={()=>{setCat('all');setView('list');}}>{cd('all')}</button>
-          </div>
-        </div>
-        <div className="cubes">
-          {cs.map((c,idx)=>(
-            <button className="cube" key={c.id} style={{animationDelay:(Math.min(idx,8)*45)+'ms'}}
-                    onClick={()=>{setCat(c.id);setView('list');}}>
-              <img src={catThumb(c)} alt="" loading="lazy" onError={e=>e.target.remove()}/>
-              <span className="cube-grad"></span>
-              <span className="cube-label">{KV.catName(c)}</span>
-              <span className="cube-count">{catCount(c)}</span>
-            </button>
-          ))}
-        </div>
-      </React.Fragment>
-    );
+  if (inTg) {
+    tg.ready(); tg.expand(); tg.setHeaderColor('#050506'); tg.setBackgroundColor('#050506');
+    tg.BackButton.onClick(onBack); tg.BackButton.show();
   }
 
-  return (
-    <React.Fragment>
-      <div className="catback"><button className="backcats" onClick={()=>{setView('cats');setCat('all');}}>‹ {cd('cats')}</button></div>
-      {groups.length===0 && <div className="empty">{ready?KV.t('empty'):'…'}</div>}
-      {groups.map(g=>(
-        <div className="sec" key={g.c.id}>
-          <h2>{KV.catName(g.c)} <b>{g.have}/{g.items.length}</b></h2>
-          {g.items.map((i,idx)=>{ const st=KV.status(i); return (
-            <div className={'row'+(st==='out'?' is-out':'')} key={i.id} style={{animationDelay:(Math.min(idx,10)*26)+'ms'}} onClick={()=>KV.openProduct(i.id)}>
-              <div className="rhead">
-                <div className="ph"><span>{(i.name.match(/[A-Za-zА-Яа-я]/)||['?'])[0]}</span>
-                  <img src={'../../../data/photos/'+i.id+'.jpg'} alt="" loading="lazy" onError={e=>e.target.remove()}/></div>
-                <div className="rmain">
-                  <div className="rname">{i.name}</div>
-                  {/* ярлыки те же и в том же порядке, что на сайте: разметку даёт KV.badgesHTML */}
-                  <span dangerouslySetInnerHTML={{__html:KV.badgesHTML(i)}}/>
-                  <div className="rsub"><b>{KV.price(i)}</b>{i.tiers?<span className="from"> {({ru:'от',uk:'від',pl:'od'}[KV.lang])} {i.tiers[i.tiers.length-1].p} zł</span>:null}
-                    {st!=='out'?' · '+KV.qty(i)+' '+KV.t('pcs'):' · '+KV.t('out')}{st==='new'?' · '+KV.t('new'):''}</div>
-                </div>
-                <span className={'dot '+st}></span>
-              </div>
-            </div>
-          );})}
-        </div>
-      ))}
-    </React.Fragment>
-  );
-}
-ReactDOM.createRoot(document.getElementById('app')).render(<App/>);
+  function startBanner() { if (KV.db && at < 0) show(0, 1); recheck(); }
+  intro.wait.push(startBanner);
+  KV.init({
+    app: true,
+    render() {
+      document.documentElement.lang = KV.lang;
+      $('q').placeholder = KV.t('search');
+      $('logoImg').src = KV.cityLogo();
+      $('warn').textContent = KV.ui('nicWarn');
+      buildSlides(); draw(); recheck();
+    },
+    cart: onCart,
+    fail() { bn.hidden = true; $('app').innerHTML = '<p class="empty">' + esc(KV.t('empty')) + '</p>'; }
+  });
+  // слово меряем по настоящему шрифту, а он может приехать позже первого слайда
+  if (document.fonts) document.fonts.load('900 100px "Sofia Sans Extra Condensed"', 'ЖAЇ').then(() => { const s = bn.querySelector('.bn-s'); if (s) fitWord(s); });
+})();
 </script>
 <script>
-(function(){ var src=document.getElementById('vaporApp').textContent;
-  var code=Babel.transform(src,{presets:[['react',{runtime:'classic'}]]}).code; (0,eval)(code); })();
+// Дым: тайлящийся шум печётся один раз, дальше три слоя ползут вверх. Рисуем в треть
+// размера экрана и 25 кадров в секунду: он размытый сам по себе, а батарее легче.
+(function () {
+  const cv = document.getElementById('vapor'), ctx = cv.getContext('2d'); if (!ctx) return;
+  const N = 256, K = 3, tex = document.createElement('canvas'); tex.width = tex.height = N;
+  const raw = document.createElement('canvas'); raw.width = raw.height = N;
+  const rg = raw.getContext('2d'), im = rg.createImageData(N, N), sm = x => x * x * (3 - 2 * x);
+  const O = [4, 8, 16, 32].map(p => ({ p, a: Float32Array.from({ length: p * p }, Math.random) })), A = [.52, .28, .15, .08];
+  const at = (o, u, v) => {
+    const p = o.p, x = u * p, y = v * p, x0 = x | 0, y0 = y | 0, x1 = (x0 + 1) % p, y1 = (y0 + 1) % p, tx = sm(x - x0), ty = sm(y - y0);
+    return (o.a[y0 * p + x0] * (1 - tx) + o.a[y0 * p + x1] * tx) * (1 - ty) + (o.a[y1 * p + x0] * (1 - tx) + o.a[y1 * p + x1] * tx) * ty;
+  };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    let v = 0; for (let k = 0; k < 4; k++) v += A[k] * at(O[k], x / N, y / N);
+    v = sm(Math.min(1, Math.max(0, (v - .47) / .42)));
+    const i = (y * N + x) * 4; im.data[i] = 206; im.data[i + 1] = 198; im.data[i + 2] = 224; im.data[i + 3] = v * 235;
+  }
+  rg.putImageData(im, 0, 0);
+  const g = tex.getContext('2d'); g.filter = 'blur(2px)';
+  for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) g.drawImage(raw, i * N, j * N);
+  const pat = ctx.createPattern(tex, 'repeat'), L = [[2.4, 2, 5, .34], [1.5, -3, 8, .24], [.9, 2, 11, .14]];
+  let W, H, raf = 0, last = -99;
+  function draw(t) {
+    ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
+    L.forEach((l, i) => {
+      if (pat.setTransform) pat.setTransform(new DOMMatrix().translateSelf(t * .001 * l[1] + Math.sin(t * .00016 + i * 2) * 12, -t * .001 * l[2]).scaleSelf(l[0]));
+      ctx.globalAlpha = l[3]; ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H);
+    });
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-in';
+    const f = ctx.createLinearGradient(0, 0, 0, H); f.addColorStop(0, 'rgba(0,0,0,.08)'); f.addColorStop(.5, 'rgba(0,0,0,.3)'); f.addColorStop(1, 'rgba(0,0,0,.95)');
+    ctx.fillStyle = f; ctx.fillRect(0, 0, W, H);
+  }
+  function loop(t) { if (t - last > 40) { last = t; draw(t); } raf = requestAnimationFrame(loop); }
+  function size() { W = cv.width = Math.ceil(innerWidth / K); H = cv.height = Math.ceil(innerHeight / K); draw(9000); }
+  size(); addEventListener('resize', size);
+  if (calm) return;
+  raf = requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(loop); });
+})();
 </script>
 </body>
 </html>

@@ -77,6 +77,10 @@
   },
 
   "ui": {
+    "bnTitle": { "ru": "Готовим кое‑что для своих", "uk": "Готуємо дещо для своїх", "pl": "Szykujemy coś dla swoich" },
+    "bnText": { "ru": "Расскажем в канале города", "uk": "Розкажемо в каналі міста", "pl": "Damy znać na kanale miasta" },
+    "bnBtn": { "ru": "В канал", "uk": "У канал", "pl": "Kanał" },
+    "nicWarn": { "ru": "18+. Продукция содержит никотин, который вызывает сильную зависимость.", "uk": "18+. Продукція містить нікотин, який викликає сильну залежність.", "pl": "18+. Produkty zawierają nikotynę, która silnie uzależnia." },
     "filters": { "ru": "Фильтры", "uk": "Фільтри", "pl": "Filtry" },
     "brand": { "ru": "Бренд", "uk": "Бренд", "pl": "Marka" },
     "priceUpTo": { "ru": "Цена до {n} zł", "uk": "Ціна до {n} zł", "pl": "Cena do {n} zł" },
